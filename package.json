@@ -1,9 +1,9 @@
 {
-  "name": "quper-alpine-residences",
+  "name": "quper-study-register",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "An alpine residential concept and interactive building tour.",
+  "description": "Quantum Computer Studies Register with an interactive research tower tour.",
   "scripts": {
     "build": "node tools/generate.mjs",
     "start": "node server.mjs",

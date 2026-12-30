@@ -3,150 +3,216 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1d2f57">
-  <meta name="description" content="Travel through QUPER in Verbier, from the fireside lounge to the roof terrace. Explore the chalets, compare floor plans and request a private viewing.">
-  <title>Alpine Chalets in Verbier — QUPER</title>
+  <meta name="theme-color" content="#0a163c">
+  <meta name="description" content="Explore a quantum computing tower from the entrance to the control room. Browse registered studies or list your own research.">
+  <title>Quantum Computer Studies Register — QUPER</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="fr" href="index-fr.html">
   <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/tour.css">
-  <script defer src="scripts/common.js"></script>
-  <script defer src="scripts/tour.js"></script>
+  <script type="module" src="scripts/common.js"></script>
+  <script type="module" src="scripts/tour.js"></script>
 </head>
 <body id="top">
-  <a href="#main" class="skip">Skip to content</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="utility"><span>Luxury alpine living</span><div><button type="button" data-open="search" aria-label="Search" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
-  <button type="button" data-open="saved" aria-label="My chalets" aria-haspopup="dialog"><svg class="icon i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.6" r="4.1"/><path d="M3.8 21c.9-4.6 4.8-7.1 8.2-7.1s7.3 2.5 8.2 7.1"/></svg></button>
-  <button type="button" class="language" data-open="languages" aria-label="Language · EN" aria-haspopup="dialog"><svg class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="3.4" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>EN</span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
-    <nav class="main-nav" aria-label="Main">
-      <a class="brand" href="index.html" aria-label="QUPER home">QUPER</a>
-      <div class="nav-links"><a href="residences.html" class="active">Chalets</a><a href="amenities.html">Amenities</a><a href="architecture.html">Architecture</a><a href="location.html">Location</a><a href="gallery.html">Gallery</a></div>
-      <a class="head-book" href="viewing.html">Book a viewing</a>
-      <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="site-menu" data-open="site-menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
-    </nav>
+    <a class="brand" href="index.html" aria-label="QUPER home"><svg class="orbit" aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.35"><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(-44 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(44 21 21)"/><circle cx="21" cy="21" r="2.1" fill="currentColor" stroke="none"/></svg>QUPER</a>
+    <nav class="desktop-nav" aria-label="Main"><a href="index.html" aria-current="page">Tower tour</a><a href="studies.html">Studies</a><a href="areas.html">Research areas</a><a href="guide.html">Guidelines</a><a href="about.html">About</a></nav>
+    <div class="utility"><button type="button" data-open="lookup" aria-label="Search studies" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
+    <a href="studies.html?saved=1" aria-label="Saved studies" class="saved-link"><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h13v18L12 16l-6.5 5z"/></svg></a>
+    <button type="button" data-open="languages" aria-label="EN · Language" class="language" aria-haspopup="dialog">EN<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+    <a href="register.html" class="button register-cta">Register a study<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <button type="button" class="menu-toggle" aria-label="Menu" data-open="menu" aria-controls="menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
   </header>
   <main id="main" class="journey" tabindex="-1">
     <div class="stage">
-      <div class="scenery">
-        <figure class="scene scene-sky" id="arrival" data-title="The valley" data-floor="0" data-note="" data-caption="" data-x="50" data-y="87" aria-hidden="true">
-      <img src="assets/images/sky.webp" width="1672" height="941" alt="A cedar and glass chalet tower against the deep blue alpine sky" fetchpriority="high" decoding="async" >
-    </figure>
-<figure class="scene scene-entry" id="entrance" data-title="Entrance" data-floor="0" data-note="24-hour ski valet" data-caption="" data-x="50" data-y="65" aria-hidden="true">
-      <img src="assets/images/entry.webp" width="1672" height="941" alt="An avenue of lanterns leading to open doors and a fire in the lounge" loading="lazy" decoding="async" >
-    </figure>
-<figure class="scene scene-library" id="library" data-title="Lounge" data-floor="1" data-note="Residents’ club" data-caption="" data-x="73" data-y="61" aria-hidden="true">
-      <img src="assets/images/library.webp" width="1672" height="941" alt="A double-height bookcase, log fire and leather seats beside snowy trees" loading="lazy" decoding="async" >
-    </figure>
-<figure class="scene scene-spa" id="pool" data-title="Spa" data-floor="2" data-note="18-metre mineral pool" data-caption="" data-x="62" data-y="63" aria-hidden="true">
-      <img src="assets/images/spa.webp" width="1672" height="941" alt="Still water and a valley view through the spa’s full-height windows" loading="lazy" decoding="async" >
-    </figure>
-<figure class="scene scene-facade" id="facade" data-title="Façade" data-floor="5" data-note="18 private homes" data-caption="" data-x="55" data-y="53" aria-hidden="true">
-      <img src="assets/images/facade.webp" width="1672" height="941" alt="An upward view of snow resting along the rounded bronze balconies" loading="lazy" decoding="async" >
-    </figure>
-<figure class="scene scene-suite" id="ridge" data-title="Residence" data-floor="7" data-note="194 m² · 3 bedrooms" data-caption="Three-bedroom residence" data-x="64" data-y="50" aria-hidden="true">
-      <img src="assets/images/suite.webp" width="1672" height="941" alt="Sun falling across the Ridge living room and its wraparound mountain view" loading="lazy" decoding="async" >
-    </figure>
-<figure class="scene scene-penthouse" id="summit" data-title="Panorama" data-floor="10" data-note="284 m² · 4 bedrooms" data-caption="Private full-floor penthouse" data-x="65" data-y="52" aria-hidden="true">
-      <img src="assets/images/penthouse.webp" width="1672" height="941" alt="A linen bed and a wide view of the high peaks in the evening sun" loading="lazy" decoding="async" >
-    </figure>
-<figure class="scene scene-terrace" id="terrace" data-title="Rooftop" data-floor="11" data-note="Residents’ terrace" data-caption="The roof terrace" data-x="65" data-y="59" aria-hidden="true">
-      <img src="assets/images/terrace.webp" width="1672" height="941" alt="A fire bowl on the high terrace as the valley lights come on below" loading="lazy" decoding="async" >
-    </figure>
-<figure class="scene scene-tower" id="dusk" data-title="Summit level" data-floor="11" data-note="" data-caption="" data-x="76" data-y="48" aria-hidden="true">
-      <img src="assets/images/tower.webp" width="1672" height="941" alt="A tiered glass and cedar residence among snow-covered firs at dusk" loading="lazy" decoding="async" >
-    </figure>
-        <img id="alternate" alt="" hidden>
-        <div class="light-beam"></div>
+      <div class="scenery" aria-hidden="true">
+        <figure id="tower" class="scene" data-title="Research tower" data-floor="0" data-x="73" data-y="78" >
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/images/vertical.webp"><img src="assets/images/skyline.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async"></picture>
+  </figure>
+<figure id="entrance" class="scene" data-title="Main entrance" data-floor="0" data-x="50" data-y="60" hidden>
+    <img src="assets/images/entrance.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+  </figure>
+<figure id="quantum" class="scene" data-title="Quantum computer room" data-floor="1" data-x="50" data-y="52" hidden>
+    <img src="assets/images/quantum-hall.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+  </figure>
+<figure id="processor" class="scene" data-title="Processor room" data-floor="12" data-x="47.5" data-y="50" hidden>
+    <img src="assets/images/processors.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+  </figure>
+<figure id="cooling" class="scene" data-title="Cooling room" data-floor="24" data-x="48" data-y="54" hidden>
+    <img src="assets/images/cooling.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+  </figure>
+<figure id="photonics" class="scene" data-title="Photonics lab" data-floor="36" data-x="51" data-y="56" hidden>
+    <img src="assets/images/optics.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+  </figure>
+<figure id="control" class="scene" data-title="Control room" data-floor="48" data-x="42" data-y="52" hidden>
+    <img src="assets/images/operations.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+  </figure>
+<figure id="crown" class="scene" data-title="Tower crown" data-floor="60" data-x="70" data-y="46" hidden>
+    <img src="assets/images/night.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+  </figure>
+        <div class="cut" hidden><div class="slab"><div class="deck"></div><div class="soffit"><i></i><i></i><i></i></div><div class="edge"></div></div></div>
       </div>
-      <div class="stage-shade"></div>
+      <div class="shade"></div>
       <div class="opener">
         <div class="hero-copy">
-          <p class="kicker">Upper Valley</p>
-          <h1>AT HOME IN THE ALPS.</h1>
+          <h1 aria-label="Quantum Computer Studies Register">Quantum Computer<br><em>Studies Register</em></h1>
+          <div class="hero-actions"><a href="studies.html" class="button outline">Browse studies<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <button class="watch" type="button" data-play><span><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6.6 3.8c0-.72.57-.99 1.2-.6l13.1 8.12c.65.42.65 1.03 0 1.42L7.8 20.8c-.63.39-1.2.12-1.2-.61Z"/></svg></span>Play tour</button>
+          </div>
         </div>
-        <div class="hero-dots" role="group" aria-label="Featured views">
-          <button type="button" data-cover="verbier" data-kicker="Val de Bagnes" data-headline="THE VILLAGE BELOW." data-action="Explore Verbier" data-url="location.html" aria-label="Above the village" aria-pressed="false"></button><button type="button" data-cover="sky" data-kicker="Upper Valley" data-headline="AT HOME IN THE ALPS." data-action="Explore the chalets" data-url="residences.html" aria-label="The tower" aria-pressed="true"></button><button type="button" data-cover="dining" data-kicker="The Collection" data-headline="NATURAL INTERIORS." data-action="View the gallery" data-url="gallery.html" aria-label="Breakfast in the Larch" aria-pressed="false"></button>
-        </div>
-        <a href="residences.html" class="explore">Explore the chalets</a>
+        <button type="button" class="enter" data-go="1"><svg class="icon i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v19m-7-7 7 7 7-7"/></svg><span>Scroll to enter</span></button>
       </div>
-      <div class="callouts">
-        <a class="pin" data-stop="1" data-x="32" data-y="76" href="amenities.html#services" hidden><span>Ski valet</span></a><a class="pin" data-stop="1" data-x="66" data-y="65" href="location.html#arrival" hidden><span>Private arrival</span></a><a class="pin" data-stop="2" data-x="25" data-y="66" href="location.html" hidden><span>Valley views</span></a><a class="pin" data-stop="2" data-x="54" data-y="56" href="amenities.html#library" hidden><span>Library</span></a><a class="pin" data-stop="2" data-x="83" data-y="68" href="amenities.html#library" hidden><span>Stone hearth</span></a><a class="pin" data-stop="3" data-x="37" data-y="71" href="amenities.html#spa" hidden><span>Mineral pool</span></a><a class="pin" data-stop="3" data-x="73" data-y="52" href="amenities.html#spa" hidden><span>Sun deck</span></a><a class="pin" data-stop="4" data-x="59" data-y="48" href="architecture.html" hidden><span>Bronze and cedar</span></a><a class="pin" data-stop="5" data-x="58" data-y="53" href="residences.html#ridge" hidden><span>The Ridge</span></a><a class="pin" data-stop="6" data-x="71" data-y="53" href="residences.html#summit" hidden><span>The Summit</span></a><a class="pin" data-stop="7" data-x="39" data-y="58" href="location.html" hidden><span>Valley lights</span></a><a class="pin" data-stop="7" data-x="70" data-y="68" href="amenities.html#terrace" hidden><span>Fire circle</span></a>
-      </div>
-      <div class="altitude">
-        <span class="rail-cap">02</span>
-        <span class="rail-track"></span>
-        <span class="rail-name">Altitude</span>
-        <span class="rail-marker"></span>
-        <span class="rail-current">01</span>
-        <span class="rail-fact" hidden>194 m²<small>Interior</small></span>
-        <input type="range" id="altitude" min="0" max="8" step="1" value="0" aria-label="Altitude" aria-valuetext="The valley">
-      </div>
-      <div class="floor">
-        <p class="zone">Valley level</p>
-        <p class="level"><span></span><b></b></p>
-      </div>
-      <div class="note" hidden><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span></span></div>
-      <nav class="story-nav" aria-label="Tour stops" hidden>
-        <button type="button" data-jump="1" aria-label="Entrance"></button><button type="button" data-jump="2" aria-label="Lounge"></button><button type="button" data-jump="3" aria-label="Spa"></button><button type="button" data-jump="4" aria-label="Façade"></button><button type="button" data-jump="5" aria-label="Residence"></button><button type="button" data-jump="6" aria-label="Panorama"></button><button type="button" data-jump="7" aria-label="Rooftop"></button>
-      </nav>
-      <div class="clock" hidden>
-        <p class="clock-caption"></p>
-        <div class="clock-scale">
-          <span>16:00</span><span>17:30</span><span>19:00</span><span>20:30</span>
-          <i></i><div class="clock-time"></div>
-          <input type="range" id="hours" aria-label="Time of day" min="0" max="270" value="0">
-        </div>
-      </div>
+      <div class="tags">
+<button type="button" hidden class="tag" data-index="1" data-x="50" data-y="64" data-go="2">
+    <span>Enter the lab <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></span><i></i>
+  </button>
+<button type="button" hidden class="tag" data-index="2" data-x="56" data-y="48" data-open="detail-quantum" aria-haspopup="dialog">
+    <span>Dilution refrigerator <svg class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span><i></i>
+  </button>
+<button type="button" hidden class="tag" data-index="3" data-x="47.5" data-y="50" data-open="detail-processor" aria-haspopup="dialog">
+    <span>Processor die <svg class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span><i></i>
+  </button>
+<button type="button" hidden class="tag" data-index="4" data-x="37" data-y="54" data-open="detail-cooling" aria-haspopup="dialog">
+    <span>Helium circuit <svg class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span><i></i>
+  </button>
+<button type="button" hidden class="tag" data-index="5" data-x="52.5" data-y="54" data-open="detail-photonics" aria-haspopup="dialog">
+    <span>Optical bench <svg class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span><i></i>
+  </button>
+<button type="button" hidden class="tag" data-index="6" data-x="36" data-y="48" data-open="detail-control" aria-haspopup="dialog">
+    <span>Pulse monitoring <svg class="icon i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></span><i></i>
+  </button>
+</div>
+
+<div class="room" data-room="1" hidden>
+    <div class="room-title"><p class="eyebrow">Ground floor</p><h2>Main entrance</h2></div>
+    <button type="button" class="room-link" data-go="2">Step inside <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+<div class="room" data-room="2" hidden>
+    <div class="room-title"><p class="eyebrow">Level 01</p><h2>Quantum computer room</h2></div>
+    <a class="room-link" href="studies.html?area=systems">Quantum systems<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="room" data-room="3" hidden>
+    <div class="room-title"><p class="eyebrow">Level 12</p><h2>Processor room</h2></div>
+    <a class="room-link" href="studies.html?area=processors">Quantum processors<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="room" data-room="4" hidden>
+    <div class="room-title"><p class="eyebrow">Level 24</p><h2>Cooling room</h2></div>
+    <a class="room-link" href="studies.html?area=cooling">Cryogenics<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="room" data-room="5" hidden>
+    <div class="room-title"><p class="eyebrow">Level 36</p><h2>Photonics lab</h2></div>
+    <a class="room-link" href="studies.html?area=photonics">Quantum photonics<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+<div class="room" data-room="6" hidden>
+    <div class="room-title"><p class="eyebrow">Level 48</p><h2>Control room</h2></div>
+    <a class="room-link" href="studies.html?area=control">Control & software<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+
       <div class="finale" hidden>
-        <div class="hero-copy">
-          <p class="kicker">Summit Level</p>
-          <h2>YOUR PLACE<br>ON THE RIDGE.</h2>
-          <p class="closing-copy">Eighteen private chalets overlooking the Val de Bagnes.</p>
-          <a class="private" href="viewing.html">Book a private viewing</a>
-        </div>
-        <div class="finish-actions"><a href="residences.html">Explore the chalets</a><button type="button" id="replay">Virtual tour</button></div>
+        <div class="hero-copy"><p class="eyebrow">For researchers</p>
+        <h2>Register<br><em>your study</em></h2>
+        <div class="hero-actions"><a href="register.html" class="button lavender">Register a study<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <button type="button" class="watch" data-play><span><svg class="icon i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 .9 7.1M3.7 4v6.5H10"/></svg></span>Replay tour</button>
+        </div></div>
       </div>
-      <button type="button" class="plans-button" aria-label="Floor plans" aria-haspopup="dialog" data-open="plan-list"><i></i><i></i><i></i></button>
+      <div class="rail" role="group" aria-label="Tour stops">
+    <div class="rail-line" aria-hidden="true"><i></i></div>
+    <button type="button" data-go="0" aria-label="01 · Research tower" aria-current="step">
+       <span>01</span><b></b><small>Research tower</small>
+    </button><button type="button" data-go="1" aria-label="02 · Main entrance">
+       <span>02</span><b></b><small>Main entrance</small>
+    </button><button type="button" data-go="2" aria-label="03 · Quantum computer room">
+       <span>03</span><b></b><small>Quantum computer room</small>
+    </button><button type="button" data-go="3" aria-label="04 · Processor room">
+       <span>04</span><b></b><small>Processor room</small>
+    </button><button type="button" data-go="4" aria-label="05 · Cooling room">
+       <span>05</span><b></b><small>Cooling room</small>
+    </button><button type="button" data-go="5" aria-label="06 · Photonics lab">
+       <span>06</span><b></b><small>Photonics lab</small>
+    </button><button type="button" data-go="6" aria-label="07 · Control room">
+       <span>07</span><b></b><small>Control room</small>
+    </button><button type="button" data-go="7" aria-label="08 · Tower crown">
+       <span>08</span><b></b><small>Tower crown</small>
+    </button>
+    <input type="range" id="altitude" value="0" min="0" max="7" step="1" aria-label="Tower level">
+  </div>
+      <div class="travel" hidden><button type="button" class="circle" data-move="-1" aria-label="Previous stop"><svg class="icon i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+        <span><b>01</b> / 08</span>
+        <button type="button" class="circle" data-move="1" aria-label="Next stop"><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <button type="button" class="directory-trigger" data-open="directory" aria-haspopup="dialog" aria-label="Floors · Tower directory">
+        <span>Floors</span><i><svg class="icon i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></i>
+      </button>
       <button type="button" class="playback pause" hidden aria-label="Pause tour"><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5.3 4h4.1v16H5.3zm9.3 0h4.1v16h-4.1z"/></svg></button>
       <button type="button" class="playback resume" hidden aria-label="Resume tour"><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6.6 3.8c0-.72.57-.99 1.2-.6l13.1 8.12c.65.42.65 1.03 0 1.42L7.8 20.8c-.63.39-1.2.12-1.2-.61Z"/></svg></button>
-      <p role="status" class="visually-hidden" id="tour-status"></p>
+      <p id="tour-status" role="status" class="visually-hidden"></p>
     </div>
-    <dialog class="panel" id="plan-list" aria-labelledby="plans-label">
-    <div class="panel-heading"><h2 id="plans-label">Floor plans</h2>
-      <button data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-    </div>
-    <div class="options">
-      <a href="residences.html?plan=larch#larch">The Larch<small>2 bedrooms · 126 m²</small><svg class="icon i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h9m5 0h4M12 14V3M7 8h5"/></svg></a><a href="residences.html?plan=ridge#ridge">The Ridge<small>3 bedrooms · 194 m²</small><svg class="icon i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h9m5 0h4M12 14V3M7 8h5"/></svg></a><a href="residences.html?plan=summit#summit">The Summit<small>4 bedrooms · 284 m²</small><svg class="icon i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h9m5 0h4M12 14V3M7 8h5"/></svg></a>
-    </div>
+    <dialog id="directory" class="directory" aria-labelledby="guide-title">
+    <div class="panel-head"><h2 id="guide-title">Tower directory</h2><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <div class="levels"><button type="button" data-go="0"><img src="assets/images/skyline.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+      <span><small>Outside</small>Research tower</span><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button type="button" data-go="1"><img src="assets/images/entrance.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+      <span><small>Ground floor</small>Main entrance</span><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button type="button" data-go="2"><img src="assets/images/quantum-hall.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+      <span><small>Level 01</small>Quantum computer room</span><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button type="button" data-go="3"><img src="assets/images/processors.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+      <span><small>Level 12</small>Processor room</span><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button type="button" data-go="4"><img src="assets/images/cooling.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+      <span><small>Level 24</small>Cooling room</span><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button type="button" data-go="5"><img src="assets/images/optics.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+      <span><small>Level 36</small>Photonics lab</span><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button type="button" data-go="6"><img src="assets/images/operations.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+      <span><small>Level 48</small>Control room</span><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button type="button" data-go="7"><img src="assets/images/night.webp" alt="" width="1672" height="941" loading="lazy" decoding="async">
+      <span><small>Level 60</small>Tower crown</span><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></div>
+    <button class="button dark" type="button" data-play><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6.6 3.8c0-.72.57-.99 1.2-.6l13.1 8.12c.65.42.65 1.03 0 1.42L7.8 20.8c-.63.39-1.2.12-1.2-.61Z"/></svg>Play full tour</button>
   </dialog>
+    <dialog class="equipment" id="detail-quantum" aria-labelledby="label-quantum">
+      <div class="detail-photo"><img src="assets/images/cryostat.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+      <div class="detail-text"><p class="eyebrow">Quantum computer room</p><h2 id="label-quantum">Dilution refrigerator</h2>
+      <p>The gold plates are the stages of a dilution refrigerator. Each one intercepts heat from the wiring. The superconducting processor sits at the coldest stage, near the bottom.</p>
+      <a href="studies.html?area=systems" class="button dark">Related studies<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </dialog>
+<dialog class="equipment" id="detail-processor" aria-labelledby="label-processor">
+      <div class="detail-photo"><img src="assets/images/processor.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+      <div class="detail-text"><p class="eyebrow">Processor room</p><h2 id="label-processor">Processor die</h2>
+      <p>The patterned metal on a chip forms the circuit. Fine wire bonds connect its edges to the package, carrying control signals in and measurement signals back out.</p>
+      <a href="studies.html?area=processors" class="button dark">Related studies<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </dialog>
+<dialog class="equipment" id="detail-cooling" aria-labelledby="label-cooling">
+      <div class="detail-photo"><img src="assets/images/cooling.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+      <div class="detail-text"><p class="eyebrow">Cooling room</p><h2 id="label-cooling">Helium circuit</h2>
+      <p>Cryogenic systems remove heat in stages. In the refrigerator, a mixture of two helium isotopes cools the processor to a fraction of a degree above absolute zero.</p>
+      <a href="studies.html?area=cooling" class="button dark">Related studies<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </dialog>
+<dialog class="equipment" id="detail-photonics" aria-labelledby="label-photonics">
+      <div class="detail-photo"><img src="assets/images/photons.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+      <div class="detail-text"><p class="eyebrow">Photonics lab</p><h2 id="label-photonics">Optical bench</h2>
+      <p>The optical bench holds lenses, mirrors and beam splitters in alignment. Researchers vary the path that light takes and measure how often photons arrive together.</p>
+      <a href="studies.html?area=photonics" class="button dark">Related studies<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </dialog>
+<dialog class="equipment" id="detail-control" aria-labelledby="label-control">
+      <div class="detail-photo"><img src="assets/images/operations.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+      <div class="detail-text"><p class="eyebrow">Control room</p><h2 id="label-control">Pulse monitoring</h2>
+      <p>Control software translates circuit operations into timed pulses. The team looks for drift in the response and checks whether a fresh calibration is needed.</p>
+      <a href="studies.html?area=control" class="button dark">Related studies<svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+    </dialog>
   </main>
-
-  <dialog class="site-menu" id="site-menu" aria-label="Menu">
-    <div class="menu-top"><a class="brand" href="index.html" aria-label="QUPER home">QUPER</a><button type="button" data-close aria-label="Close menu"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-    <nav class="mobile-nav" aria-label="Menu"><a href="index.html#tour">Virtual tour</a><a href="residences.html" class="active">Chalets</a><a href="amenities.html">Amenities</a><a href="architecture.html">Architecture</a><a href="location.html">Location</a><a href="gallery.html">Gallery</a><a href="viewing.html">Book a viewing <svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
-    <div class="menu-tools"><button type="button" data-open="search" aria-label="Search" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
-  <button type="button" data-open="saved" aria-label="My chalets" aria-haspopup="dialog"><svg class="icon i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.6" r="4.1"/><path d="M3.8 21c.9-4.6 4.8-7.1 8.2-7.1s7.3 2.5 8.2 7.1"/></svg></button>
-  <button type="button" class="language" data-open="languages" aria-label="Language · EN" aria-haspopup="dialog"><svg class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="3.4" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>EN</span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
-  </dialog><dialog class="panel" id="search" aria-labelledby="search-label">
-    <div class="panel-heading"><h2 id="search-label">Search</h2><button data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-    <label class="search-box"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg><input type="search" aria-label="Search QUPER" placeholder="Search QUPER" autocomplete="off" autofocus></label>
-  <div id="search-results" class="options"><a href="index.html">Tower tour<small>Virtual tour</small></a><a href="residences.html">Chalets<small>Floor plans</small></a><a href="residences.html#larch">The Larch<small>2 bedrooms</small></a><a href="residences.html#ridge">The Ridge<small>3 bedrooms</small></a><a href="residences.html#summit">The Summit<small>4 bedrooms</small></a><a href="amenities.html">Amenities<small>Resident services</small></a><a href="amenities.html#library">Fireside library<small>Lounge</small></a><a href="amenities.html#spa">Mineral spa<small>Pool &amp; sauna</small></a><a href="amenities.html#terrace">Roof terrace<small>Private dining</small></a><a href="architecture.html">Architecture<small>Building directory</small></a><a href="location.html">Location<small>Verbier</small></a><a href="location.html#arrival">Getting here<small>Travel</small></a><a href="gallery.html">Gallery<small>Photographs</small></a><a href="viewing.html">Book a viewing<small>In person or video tour</small></a></div>
-  <p id="empty-search" role="status" hidden>No results. Try a different word.</p>
-  </dialog><dialog class="panel" id="saved" aria-labelledby="saved-label">
-    <div class="panel-heading"><h2 id="saved-label">My chalets</h2><button data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-    <p id="no-saved">Save a chalet from the collection to keep its details here on this device.</p>
-  <div class="options"><a href="residences.html#larch" data-saved="larch" hidden>The Larch<small>2 bedrooms · 126 m²</small></a><a href="residences.html#ridge" data-saved="ridge" hidden>The Ridge<small>3 bedrooms · 194 m²</small></a><a href="residences.html#summit" data-saved="summit" hidden>The Summit<small>4 bedrooms · 284 m²</small></a></div>
-  <a class="button dark" href="residences.html">Explore the chalets <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-  </dialog><dialog class="panel" id="languages" aria-labelledby="languages-label">
-    <div class="panel-heading"><h2 id="languages-label">Language</h2><button data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+  <dialog id="menu" class="menu" aria-label="Menu">
+     <div class="menu-top"><a class="brand" href="index.html" aria-label="QUPER home"><svg class="orbit" aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.35"><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(-44 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(44 21 21)"/><circle cx="21" cy="21" r="2.1" fill="currentColor" stroke="none"/></svg>QUPER</a><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+     <nav class="menu-nav" aria-label="Menu"><a href="index.html" aria-current="page">Tower tour</a><a href="studies.html">Studies</a><a href="areas.html">Research areas</a><a href="guide.html">Guidelines</a><a href="about.html">About</a>
+       <a href="studies.html?saved=1">Saved studies <svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h13v18L12 16l-6.5 5z"/></svg></a>
+       <a class="emphasis" href="register.html">Register a study<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+     </nav>
+     <div class="menu-tools"><button type="button" data-open="lookup" aria-label="Search studies" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
+    <a href="studies.html?saved=1" aria-label="Saved studies" class="saved-link"><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h13v18L12 16l-6.5 5z"/></svg></a>
+    <button type="button" data-open="languages" aria-label="EN · Language" class="language" aria-haspopup="dialog">EN<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </dialog><dialog class="panel" id="lookup" aria-labelledby="lookup-title">
+    <div class="panel-head"><h2 id="lookup-title">Search studies</h2><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <form class="search-line" action="studies.html">
+    <svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg><input type="search" name="q" placeholder="Title, author, institution or ID" aria-label="Search studies" autocomplete="off" autofocus>
+    <button aria-label="Search"><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </form>
+    <div class="quick-results" aria-live="polite"></div>
+    <a class="line-link" id="all-matches" href="studies.html">Browse all studies <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </dialog><dialog class="panel" id="languages" aria-labelledby="languages-title">
+    <div class="panel-head"><h2 id="languages-title">Language</h2><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
     <div class="options">
-    <a lang="en" data-lang="en" href="index.html">English</a>
+    <a lang="en" data-lang="en" href="index.html" aria-current="true">English</a>
     <a lang="fr" data-lang="fr" href="index-fr.html">Français</a>
   </div>
   </dialog>
-  <noscript><nav class="fallback-nav" aria-label="More pages"><a href="residences.html" class="active">Chalets</a><a href="amenities.html">Amenities</a><a href="architecture.html">Architecture</a><a href="location.html">Location</a><a href="gallery.html">Gallery</a></nav></noscript>
-
+  <noscript><nav class="fallback"><a href="index.html" aria-current="page">Tower tour</a><a href="studies.html">Studies</a><a href="areas.html">Research areas</a><a href="guide.html">Guidelines</a><a href="about.html">About</a></nav></noscript>
 </body>
 </html>

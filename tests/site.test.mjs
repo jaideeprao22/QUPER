@@ -1,127 +1,179 @@
-import { test, before, after } from "node:test";
+import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFile, readdir, mkdtemp, rm } from "node:fs/promises";
+import { once } from "node:events";
+import { mkdtemp, rm, readFile, readdir } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { once } from "node:events";
-import { app, validate } from "../server.mjs";
-import { dateInVerbier } from "../tools/schedule.mjs";
-import { homes, stops } from "../tools/content.mjs";
-import { floorPlan } from "../tools/plans.mjs";
-import { french } from "../tools/fr.mjs";
+import { app } from "../server.mjs";
+import { checkStudy, examples, fields, vocabulary } from "../scripts/catalog.js";
+import { context, shell } from "../tools/layout.mjs";
+import { route, tour } from "../tools/tour.mjs";
+import { pages } from "../tools/pages.mjs";
+import { register } from "../tools/register.mjs";
 
-const dataDir = await mkdtemp(join(tmpdir(),"quper-"));
-const server = app({dataDir});
-let url;
-before(async()=>{
-  server.listen(0,"127.0.0.1");
+const sample={title:"Photons in a glass waveguide",area:"photonics",method:"experiment",
+  started:"2024-02-29",status:"planned",summary:"We will measure photon collection efficiency across several glass substrates.",
+  lead:"Jules Example",institution:"Sample Research Lab",keywords:"optics, glass",doi:"",confirmed:true};
+
+test("Samples are bilingual, internally consistent and cover every research area",()=>{
+  const en=examples(),fr=examples(true);
+  assert.equal(en.length,15);
+  assert.equal(new Set(en.map(row=>row.id)).size,15);
+  assert.deepEqual(en.map(row=>row.id),fr.map(row=>row.id));
+  for (const [i,row] of en.entries()) {
+    assert.notEqual(row.title,fr[i].title);
+    assert.equal(row.area,fr[i].area);
+    assert.equal(row.example,true);
+    assert.deepEqual(checkStudy(row).errors,{});
+    assert.deepEqual(checkStudy(fr[i],true).errors,{});
+  }
+  for (const topic of vocabulary().topics) {
+    assert.equal(en.filter(row=>row.area===topic.id).length,3);
+    assert.ok(route(context(false)).some(s=>s.id===topic.scene&&s.area===topic.id));
+  }
+});
+
+test("Study validation accepts real calendar dates and normalizes input",()=>{
+  const good=checkStudy({...sample,lead:"  Jules   Example  ",doi:"https://doi.org/10.1234/paper.1",owned:true});
+  assert.deepEqual(good.errors,{});
+  assert.equal(good.clean.lead,"Jules Example");
+  assert.equal(good.clean.doi,"10.1234/paper.1");
+  assert.deepEqual(Object.keys(good.clean),Object.keys(fields));
+  for (const [key,value] of Object.entries({
+    title:"Hi",institution:[],summary:3,started:"2023-02-29",doi:"https://example.org/paper",
+    lead:"z".repeat(101),area:"constructor",method:"unknown",status:"",keywords:"a".repeat(181)
+  })) {
+    const data={...sample,[key]:value};
+    assert.ok(checkStudy(data).errors[key],key);
+    assert.notEqual(checkStudy(data).errors[key],checkStudy(data,true).errors[key]);
+  }
+  assert.ok(checkStudy({...sample,status:"completed",started:"2199-12-12"}).errors.started);
+});
+
+test("Generated pages, scene names, asset references and language links are up to date",async()=>{
+  const resources=new Set();
+  for (const fr of [false,true]) {
+    const ctx=context(fr);
+    assert.deepEqual(route(ctx).map(s=>s.id),["tower","entrance","quantum","processor","cooling","photonics","control","crown"]);
+    const built=[tour(ctx),...pages(ctx),register(ctx)];
+    assert.equal(built.length,7);
+    for (const item of built) {
+      const name=ctx.url(item.page);
+      const content=await readFile(new URL("../"+name,import.meta.url),"utf8");
+      assert.ok(content===shell(ctx,item),"Run npm run build to refresh "+name);
+      assert.ok(content.includes('lang="'+(fr?"fr":"en")+'"'));
+      assert.ok(content.includes('href="'+context(!fr).url(item.page)+'"'));
+      const ids=[...content.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+      assert.equal(ids.length,new Set(ids).size,name+" has duplicate IDs");
+      for (const m of content.matchAll(/\s(?:src|href|srcset)="([^"]+)"/g)) {
+        const ref=m[1].split(/[?#]/)[0];
+        if(ref) resources.add(ref);
+      }
+    }
+  }
+  for(const file of resources) {
+    assert.doesNotMatch(file,/^https?:/);
+    assert.ok((await readFile(new URL("../"+file,import.meta.url))).length>0);
+  }
+});
+
+async function host(t) {
+  const dataDir=await mkdtemp(join(tmpdir(),"quper-api-"));
+  const server=app({dataDir}).listen(0,"127.0.0.1");
   await once(server,"listening");
-  url = "http://127.0.0.1:"+server.address().port+"/";
-});
-after(async()=>{
-  await new Promise(resolve => server.close(resolve));
-  await rm(dataDir,{recursive:true,force:true});
-});
+  t.after(async()=>{
+    server.close();
+    await rm(dataDir,{recursive:true,force:true});
+  });
+  const get=(path,options)=>fetch("http://127.0.0.1:"+server.address().port+path,options);
+  async function send(body,method="POST",id="",cookie="") {
+    const response=await get("/api/studies"+(id?"/"+id:""),{
+      method,body:JSON.stringify(body),headers:{"Content-Type":"application/json",cookie}
+    });
+    return {code:response.status,cookie:response.headers.get("set-cookie"),...await response.json()};
+  }
+  return {get,send,dataDir};
+}
 
-const day = (date, offset) => new Date(Date.parse(date)+offset*86400000).toISOString().slice(0,10);
-const sample = {
-  name:"Alex Sample",email:"alex@example.com",home:"ridge",date:day(dateInVerbier(),2),
-  time:"13:00",format:"video", message:"Could we see the floor plans?"
-};
-
-test("All English and French pages link to existing public files and valid fragments",async()=>{
-  const pages = (await readdir(".")).filter(name=>name.endsWith(".html"));
-  assert.equal(pages.length,14);
-  const found = new Map();
-  const destinations = new Set();
-  for (const page of pages) {
-    const response = await fetch(url+page);
-    assert.equal(response.status,200,page);
-    const html = await response.text();
-    assert.equal((html.match(/<h1[> ]/g)||[]).length,1,page);
-    assert.ok(!html.includes('href="#"'));
-    assert.ok(!/(?:src|srcset)="https?:/i.test(html));
-    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
-    assert.equal(ids.length,new Set(ids).size,"Duplicate ID in "+page);
-    found.set(page,new Set(ids));
-    if (page.endsWith("-fr.html")) {
-      assert.match(html,/<html lang="fr"/);
-      assert.equal(html, french(await readFile(page.replace("-fr.html",".html"),"utf8")));
-    }
-    for (const [,href] of html.matchAll(/(?:href|src|srcset|data-url)="([^"]+)"/g)) {
-      if (href.startsWith("mailto:")) continue;
-      destinations.add(new URL(href,url+page).href);
-    }
+test("Server serves the tower and public assets only",async t=>{
+  const {get}=await host(t);
+  for (const path of ["/","/index-fr.html","/register.html","/assets/images/vertical.webp","/assets/fonts/playfair-italic.woff2","/scripts/tour.js"]) {
+    const r=await get(path,{method:"HEAD"});
+    assert.equal(r.status,200,path);
+    assert.ok(Number(r.headers.get("content-length"))>0);
+    assert.equal(await r.text(),"");
   }
-  const assets = new Set();
-  for (const address of destinations) {
-    const dest = new URL(address);
-    assert.equal(dest.origin, new URL(url).origin);
-    const page = dest.pathname.slice(1);
-    if (!found.has(page)) assets.add(page);
-    if (dest.hash && dest.hash!=="#tour") assert.ok(found.get(page)?.has(dest.hash.slice(1)),address);
+  for (const path of ["/.git/config","/.data/studies/","/server.mjs","/tools/generate.mjs","/tests/browser.mjs","/nonexistent.html","/assets/images/unknown.webp"]) {
+    assert.equal((await get(path)).status,404,path);
   }
-  for (const file of assets) {
-    const result = await fetch(url+file,{method:"HEAD"});
-    assert.equal(result.status,200,file);
-    assert.ok(Number(result.headers.get("content-length"))>0,file);
-  }
+  assert.equal((await get("/",{method:"POST"})).status,405);
 });
 
-test("Tour photography, chalet data and plan drawings stay in sync",async()=>{
-  assert.ok(stops.length>6);
-  for (const stop of stops) {
-    const image = await readFile("assets/images/"+stop.image+".webp");
-    assert.equal(image.subarray(8,12).toString(),"WEBP");
-  }
-  for (const home of homes) {
-    const svg = await readFile("assets/plans/"+home.id+".svg","utf8");
-    assert.equal(svg,floorPlan(home));
-    assert.equal((svg.match(/>Bedroom \d</g)||[]).length,home.beds);
-    assert.equal(french(svg),await readFile("assets/plans/"+home.id+"-fr.svg","utf8"));
-  }
-});
-
-test("Only the intended site files are served",async()=>{
-  const home=await fetch(url);
-  assert.match(await home.text(),/Alpine Chalets in Verbier/);
-  for (const file of [".git/config","server.mjs","tools/content.mjs",".data/viewings/", "portrait.png","sculpture.js","style.css","site.js","assets/","tests/site.test.mjs"]) {
-    assert.equal((await fetch(url+file)).status,404,file);
-  }
-});
-
-test("Local date and request validation cover Swiss midnight and seasonal changes",()=>{
-  const winter=new Date("2026-12-31T23:08Z");
-  assert.equal(dateInVerbier(winter),"2027-01-01");
-  assert.equal(dateInVerbier(new Date("2027-07-02T22:20Z")),"2027-07-03");
-  const record={...sample,date:"2027-01-02"};
-  assert.deepEqual(validate(record,winter).clean,record);
-  for (const bad of [{email:"123"}, {name:"  "}, {date:"2027-01-01"}, {date:"2027-02-29"},
-    {date:"2028-01-02"},{date:"2027-03-03"}, {home:"x"},{format:"unknown"},{time:"11:00"},{message:"x".repeat(1201)}]) {
-    assert.ok(validate({...record,...bad},winter).error,JSON.stringify(bad).slice(0,50));
-  }
-  assert.ok(validate({...record,date:"2027-03-02"},winter).clean);
-});
-
-test("The viewing API keeps clean requests private and rejects incomplete data",async()=>{
-  const address=url+"api/viewings";
-  const post=(data,headers={})=>fetch(address,{method:"POST",headers:{"Content-Type":"application/json",...headers},body:data});
-  assert.equal((await fetch(address)).status,405);
-  assert.equal((await post("x")).status,400);
-  assert.equal((await post(JSON.stringify({name:"Alex"}))).status,422);
-  assert.equal((await post("{}",{"Content-Type":"text/plain"})).status,415);
-  assert.equal((await post("x".repeat(11000))).status,413);
+test("Invalid or unconfirmed submissions never write a record",async t=>{
+  const {get,send,dataDir}=await host(t);
+  assert.equal((await send({...sample,confirmed:false})).code,422);
+  assert.equal((await send({...sample,area:"other"})).code,422);
+  assert.equal((await send({...sample,summary:"y".repeat(34000)})).code,413);
+  assert.equal((await send(null)).code,400);
+  assert.equal((await get("/api/studies",{method:"POST",body:"nonsense"})).status,415);
+  assert.equal((await get("/api/studies",{method:"POST",headers:{"Content-Type":"application/json"},body:"{"})).status,400);
+  assert.equal((await get("/api/studies",{method:"PUT"})).status,405);
   assert.deepEqual(await readdir(dataDir),[]);
-  const saved = await post(JSON.stringify({...sample,ignored:"unneeded"}));
-  assert.equal(saved.status,201);
-  const {reference}=await saved.json();
-  assert.match(reference,/^QP-[0-9A-F]{8}$/);
+});
+
+test("Only the registering browser can revise or withdraw a public study",async t=>{
+  const {get,send,dataDir}=await host(t);
+  const added=await send({...sample,id:"ignored",owner:"ignored",example:true});
+  assert.equal(added.code,201);
+  assert.match(added.cookie,/HttpOnly/);
+  assert.match(added.cookie,/Max-Age=2592000/);
+  const {id}=added.study;
+  assert.match(id,/^QP-\d{4}-[A-F0-9]{8}$/);
+  assert.equal(added.study.owned,true);
+  assert.equal(added.study.example,undefined);
+  const path="/api/studies/"+id;
+  const cookie=added.cookie.split(";")[0];
+  const {study}=await (await get(path)).json();
+  assert.equal(study.owned,false);
+  assert.equal(study.owner,undefined);
+  assert.equal(study.version,1);
+  assert.equal((await (await get("/api/studies",{headers:{cookie}})).json()).studies[0].owned,true);
+  assert.equal((await get("/.data/studies/"+id+".json")).status,404);
+  assert.equal((await send({...sample,version:1},"PUT",id)).code,403);
+  assert.equal((await send({version:1},"DELETE",id)).code,403);
+  const changes=await Promise.all(["Blue","Red"].map(colour=>send({...sample,title:colour+" shift",version:1},"PUT",id,cookie)));
+  assert.deepEqual(changes.map(r=>r.code).sort(),[200,409]);
+  const latest=changes.find(c=>c.code===200).study;
+  assert.equal(latest.version,2);
+  assert.equal(latest.created,study.created);
+  assert.equal((await send({version:1},"DELETE",id,cookie)).code,409);
+  assert.equal((await send({version:2},"DELETE",id,cookie)).withdrawn,id);
+  assert.equal((await get(path)).status,404);
+  assert.deepEqual(await readdir(dataDir),[]);
+});
+
+test("Concurrent submissions are separate records and readers only see complete saves",async t=>{
+  const {get,send,dataDir}=await host(t);
+  const snapshots=[];
+  const submissions=Array.from({length:12},(_,i)=>send({...sample,title:"Independent sample "+i}));
+  for (let n=0;n<6;n++) {
+    const response=await get("/api/studies");
+    assert.equal(response.status,200);
+    const {studies}=await response.json();
+    snapshots.push(studies);
+  }
+  const saved=await Promise.all(submissions);
+  const ids=new Set(saved.map(r=>r.study.id));
+  assert.equal(ids.size,submissions.length);
+  for(const studies of snapshots)for(const row of studies) {
+    assert.equal(row.owned,false);
+    assert.ok(ids.has(row.id));
+    assert.equal(row.summary,sample.summary);
+  }
   const files=await readdir(dataDir);
-  assert.equal(files.length,1);
-  const record=JSON.parse(await readFile(join(dataDir,files[0]),"utf8"));
-  assert.equal(record.reference,reference);
-  assert.equal(record.zone,"Europe/Zurich");
-  assert.equal(record.ignored,undefined);
-  for (const [key,value] of Object.entries(sample)) assert.equal(record[key],value);
-  assert.equal((await fetch(url+".data/viewings/"+files[0])).status,404);
+  assert.equal(files.length,submissions.length);
+  assert.ok(files.every(file=>file.endsWith(".json")));
+  const cookie=saved[0].cookie.split(";")[0];
+  const mine=await (await get("/api/studies",{headers:{cookie}})).json();
+  assert.deepEqual(mine.studies.filter(s=>s.owned).map(s=>s.id),[saved[0].study.id]);
 });

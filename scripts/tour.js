@@ -1,417 +1,330 @@
-(() => {
-  const $ = selector => document.querySelector(selector);
-  const $$ = selector => [...document.querySelectorAll(selector)];
-  const fr = document.documentElement.lang === "fr";
-  const names = fr
-    ? ["Niveau vallée","Niveau sommet","Rez-de-chaussée","Étage","Après-midi","Crépuscule","Soirée"]
-    : ["Valley level","Summit level","Ground floor","Level","Afternoon","Sunset","Evening"];
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const journey = $(".journey"), stage = $(".stage");
-  const altitude = $("#altitude"), hours = $("#hours");
-  const opener = $(".opener"), finale = $(".finale");
-  const pause = $(".pause"), resume = $(".resume");
-  const clock = $(".clock"), floor = $(".floor"), story = $(".story-nav");
-  const label = $(".rail-current"), note = $(".note"), fact = $(".rail-fact");
-  const alternate = $("#alternate"), beam = $(".light-beam");
-  const markers = $$("[data-jump]");
-  const screens = $$(".scene").map((el,i)=>({
-    el, image:el.querySelector("img"), name:el.dataset.title, floor:Number(el.dataset.floor),
-    aim:[el.dataset.x/100, el.dataset.y/100], tags:$$('[data-stop="' + i + '"]')
-  }));
-  const last = screens.length-1;
-  const clamp = (n,lo=0,hi=1) => Math.max(lo,Math.min(hi,n));
-  const ease = n => { const t=clamp(n); return t*t*(3-2*t); };
-  const pad = n => String(n).padStart(2,"0");
-  const between = (a,b,t) => a+(b-a)*t;
-  const viewport = {width:0,height:0,range:0};
-  const read = () => clamp(scrollY / viewport.range)*last;
-  const write = p => window.scrollTo(0,Math.round(viewport.range*p/last));
-  let current=-1, value=0, target=0, scheduled=0, lastTime;
-  let ride=null, timer, settle, automatic=false, cover=1, direction=1;
-  let previousScroll = 0;
-  const narrowTags = {entrance:1,library:2,pool:0,facade:0,ridge:0,summit:0,terrace:1};
+// The camera position is a fractional stop number. Derive every projection
+// from that one number so a scroll can reverse at any point in a doorway.
+const $ = sel => document.querySelector(sel);
+const $$ = sel => [...document.querySelectorAll(sel)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const portrait = matchMedia("(max-aspect-ratio: 1/1)");
+const journey=$(".journey"), stage=$(".stage"), cut=$(".cut"), slab=$(".slab");
+const opener=$(".opener"), finale=$(".finale"), travel=$(".travel"), rail=$(".rail");
+const pause=$(".pause"), resume=$(".resume"), altitude=$("#altitude");
+const stops=$$(".scene").map((el,i)=>({
+  el, img:el.querySelector("img"), title:el.dataset.title, level:+el.dataset.floor,
+  x:+el.dataset.x/100, y:+el.dataset.y/100, room:$('[data-room="'+i+'"]'),
+  pin:$('.tag[data-index="'+i+'"]')
+}));
+const last=stops.length-1;
+const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(n,b));
+const ease=n=>{const t=clamp(n);return t*t*(3-2*t)};
+const blend=(a,b,t)=>a+(b-a)*t;
+const pad=n=>String(n).padStart(2,"0");
+const labels=$$(".rail button");
+let w,h,range=0,current=-1,position=0,flight=null,requested=0,lastFrame;
+let timer, settle, auto=false, previousScroll=0, direction=1;
+const read=()=>clamp(scrollY/range)*last;
+const write=p=>window.scrollTo(0,Math.round(p*range/last));
 
-  function text(el, next) {
-    if (el.textContent === next) return;
-    el.textContent = next;
-    if (!reduced.matches && current >= 0 && el.animate) {
-      el.animate([{opacity:.2,translate:"0 " + direction*10 + "px"}, {opacity:1,translate:"0 0"}],
-        {duration:285,easing:"cubic-bezier(.22,.72,.22,1)"});
+function measure() {
+  const saved=range?position:null;
+  w=stage.clientWidth; h=stage.clientHeight;
+  journey.style.height=innerHeight+Math.round(h*last*1.07)+"px";
+  range=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  for (const [i,s] of stops.entries()) {
+    const mobile=i===0 && portrait.matches;
+    const a=mobile?941/1672:1672/941;
+    s.dw=Math.max(w,h*a);
+    s.dh=Math.max(h,w/a);
+    const ax=mobile?.5:i===last?(w<h?.93:.76):s.x;
+    // Keep the crown clear of the navigation even on a panoramic display.
+    const ay=i===0?(mobile?.47:w/h>1.82?clamp((s.dh*.219-h*.195)/(s.dh-h)):.65):.5;
+    s.dx=(s.dw-w)*ax;
+    s.dy=(s.dh-h)*ay;
+    s.ox=s.dw*(mobile?.5:s.x)-s.dx;
+    s.oy=s.dh*s.y-s.dy;
+    Object.assign(s.img.style,{width:s.dw+"px",height:s.dh+"px",maxWidth:"none",transformOrigin:"0 0"});
+    if (s.pin) {
+      const pin=s.pin;
+      pin.hidden=false;
+      const width=pin.querySelector("span").offsetWidth;
+      const half=width/2;
+      const x=s.dw*(+pin.dataset.x/100)-s.dx;
+      const y=s.dh*(+pin.dataset.y/100)-s.dy;
+      const clearance=w-x-width-Math.max(112,w*.108);
+      const side=w>h && w>=830 && clearance>=52;
+      pin.classList.toggle("side",side);
+      pin.style.setProperty("--leader",Math.min(w*.144,clearance)+"px");
+      pin.style.left=(side?x:clamp(x,half+16,w-half-(w<580?43:75)))+"px";
+      let tip=clamp(y,Math.min(h*.52,pin.offsetHeight+$(".site-header").offsetHeight+12),h*.7);
+      if (!side && i===1) tip=h*.446;
+      if (!side && i===2) tip=h*.61;
+      pin.classList.toggle("below",i===2 && !side && h>570);
+      pin.style.top=tip+"px";
+      pin.hidden=true;
     }
   }
+  if (saved!==null) write(saved);
+  paint(position=saved??read());
+}
 
-  function select(i) {
-    const room = screens[i];
-    const first = i===0, end = i===last;
-    const leavesFocus = opener.contains(document.activeElement) || finale.contains(document.activeElement) ||
-      story.contains(document.activeElement) || clock.contains(document.activeElement);
-    if (leavesFocus && ((first||end) || opener.contains(document.activeElement) || finale.contains(document.activeElement))) {
-      altitude.focus({preventScroll:true});
+// Project the uncut image at a given distance, with the optical axis through
+// a chosen landmark. Crops, the door opening and the labels use one frame.
+function project(s, scale=1, x=0, y=0, ox=s.ox, oy=s.oy) {
+  const left=x+ox-(ox+s.dx)*scale;
+  const top=y+oy-(oy+s.dy)*scale;
+  s.img.style.transform="translate3d("+left.toFixed(2)+"px,"+top.toFixed(2)+"px,0) scale("+scale.toFixed(6)+")";
+}
+
+function enterHall(t) {
+  const door=stops[1],room=stops[2];
+  const step=ease(t);
+  const cx=w/2;
+  // On the entrance photograph the jambs are at x=566 and x=1105.
+  // The threshold and lintel lie at y=710 and y=424 on the 1672x941 plate.
+  const oy=door.dh*567/941-door.dy;
+  const cy=blend(oy,h*.5,step);
+  const magnify=1+2.85*step;
+  const frontage=.324+.676*step;
+  const hw=Math.min(door.dw*.159*magnify,room.dw*frontage*.5);
+  const hh=Math.min(door.dh*.15*magnify,room.dh*frontage*.5);
+  project(door,magnify,0,cy-oy,cx,oy);
+  const clipping=[cy-hh,w-cx-hw,h-cy-hh,cx-hw].map(n=>Math.max(0,n).toFixed(1)+"px");
+  room.el.style.clipPath="inset("+clipping.join(" ")+")";
+  room.el.style.opacity=ease(t/.19);
+  project(room,frontage,0,cy-h*.5,w*.5,h*.5);
+}
+
+function crossFloor(i,t) {
+  const descending=i===0;
+  const high=stops[descending?i:i+1], low=stops[descending?i+1:i];
+  // A three-dimensional floor section passes the eye. The room beyond it
+  // only occupies the portion of the view on its own side of that section.
+  const y=descending ? 1.24-1.49*ease((t-.29)/.54) : -.24+1.48*ease((t-.085)/.82);
+  const edge=clamp(y);
+  high.el.style.clipPath="inset(0 0 "+(1-edge)*100+"% 0)";
+  low.el.style.clipPath="inset("+edge*100+"% 0 0)";
+  cut.hidden=y<-.23||y>1.23;
+  slab.style.transform="translate3d(0,"+((y-.044)*h).toFixed(2)+"px,0)";
+  if (descending) {
+    const approach=ease(t/.54);
+    const zoom=blend(1,portrait.matches?1.77:clamp(w/(high.dw*.18),2,5.6),approach);
+    const oy=high.dh*.91-high.dy;
+    const dx=(w/2-high.ox)*approach;
+    project(high,zoom,dx,(h-oy)*approach-(1-edge)*h,high.ox,oy);
+    project(low,1+.21*ease((1-t)/.77),0,.86*h*edge);
+  } else {
+    const exit=i===last-1;
+    project(low,1+.15*ease(t),0,.79*h*edge);
+    const zoom=1+(exit?1.08:.16)*ease(1-t);
+    project(high,zoom,0,-(exit?.48:.77)*h*(1-edge));
+  }
+}
+
+function select(i) {
+  if (i===current) return;
+  current=i;
+  for (const b of $$("[data-go]")) {
+    if (+b.dataset.go===i) b.setAttribute("aria-current","step");
+    else b.removeAttribute("aria-current");
+  }
+  altitude.value=String(i);
+  altitude.setAttribute("aria-valuetext",stops[i].title);
+  $("#tour-status").textContent=stops[i].title+" · "+(i+1)+" / "+stops.length;
+  $(".travel b").textContent=pad(i+1);
+  travel.hidden=i===0 || i===last;
+  $(".directory-trigger span").hidden=!travel.hidden;
+}
+function fade(el,alpha) {
+  const hide=alpha<.001;
+  if (el.hidden!==hide) el.hidden=hide;
+  if (hide) return;
+  if (el.inert!==(alpha<.4)) el.inert=alpha<.4;
+  el.style.opacity=alpha;
+}
+
+function paint(p) {
+  const at=Math.round(p);
+  if (reduced.matches || Math.abs(p-at)<.001) p=at;
+  if (at!==current) select(at);
+  const i=Math.floor(p),t=p-i;
+  const first=1-ease((p-.045)/.24);
+  fade(opener,first);
+  opener.style.transform="translateY("+(-26*(1-first))+"px)";
+  fade(finale,ease((p-last+.34)/.305));
+  stage.style.setProperty("--inside",1-first);
+  rail.style.setProperty("--from",p/last*100+"%");
+  for (const [k,s] of stops.entries()) {
+    const needed=k===i || (k===i+1 && t>0);
+    const distance=Math.abs(k-p);
+    const alpha=1-ease((distance-.1)/.22);
+    if (s.room) fade(s.room,alpha);
+    if (s.pin) fade(s.pin,1-ease((distance-.038)/.135));
+    if (s.el.hidden===needed) s.el.hidden=!needed;
+    if (!needed) continue;
+    s.el.style.opacity=1;
+    s.el.style.clipPath="";
+  }
+  cut.hidden=true;
+  if (!t) project(stops[i]);
+  else if (!stops[i+1].img.naturalWidth) project(stops[i]);
+  else if (i===1) enterHall(t);
+  else crossFloor(i,t);
+}
+
+function schedule() {
+  if (!requested) requested=requestAnimationFrame(draw);
+}
+function draw(now) {
+  requested=0;
+  const dt=Math.min(90,now-(lastFrame||now-16));
+  lastFrame=now;
+  let target;
+  if (flight) {
+    const t=clamp((now-flight.start)/flight.duration);
+    target=position=blend(flight.startAt,flight.dest,ease(t));
+    write(position);
+    if (t>=1) {
+      flight=null;
+      if (auto) advance();
     }
-    opener.inert = !first;
-    finale.hidden = !end;
-    story.hidden = first || i>=5;
-    note.hidden = !room.el.dataset.note;
-    clock.hidden = i<5 || end;
-    fact.hidden = i!==4;
-    floor.classList.toggle("large",!first);
-    label.classList.toggle("place",!first && !end);
-    text(label,first||end ? "01" : room.name);
-    text($(".zone"),i>=7 ? names[1] : names[0]);
-    $(".note span").textContent = room.el.dataset.note;
-    $(".clock-caption").textContent = room.el.dataset.caption;
-    markers.forEach(b=>{
-      if (Number(b.dataset.jump)===i) b.setAttribute("aria-current","step");
-      else b.removeAttribute("aria-current");
-    });
-    altitude.value = String(i);
-    altitude.setAttribute("aria-valuetext",room.name);
-    $("#tour-status").textContent = room.name + " · " + (i+1) + " / " + screens.length;
-    current = i;
+  } else {
+    target=read();
+    position+=(target-position)*(reduced.matches?1:1-Math.exp(-dt/62));
+    if (Math.abs(target-position)<.0002) position=target;
   }
+  paint(position);
+  if (flight || position!==target) schedule();
+  else lastFrame=undefined;
+}
 
-  function updateClock(p) {
-    const fraction = clamp((p-5)/2);
-    const minutes = Math.round(270*fraction);
-    const time = (16+Math.floor(minutes/60))+":"+pad(minutes%60);
-    hours.value = minutes;
-    hours.setAttribute("aria-valuetext",time);
-    clock.style.setProperty("--at",fraction*100+"%");
-    $(".clock-time").textContent = time+" · "+names[minutes<113 ? 4 : minutes<209 ? 5 : 6];
+function stop() {
+  clearTimeout(timer);
+  clearTimeout(settle);
+  auto=false;
+  pause.hidden=resume.hidden=true;
+  if (flight) {flight=null;schedule()}
+}
+function go(dest, animate=true,playing=false) {
+  if (!playing) stop();
+  dest=clamp(dest,0,last);
+  const delta=Math.abs(dest-position);
+  if (reduced.matches || !animate || delta<.015) {
+    write(dest);
+    paint(position=dest);
+    if (playing) advance();
+  } else {
+    flight={dest, startAt:position,start:performance.now(),
+      duration:playing?(dest<=2?2300:1850):clamp(delta*1060,340,2060)};
+    schedule();
   }
-
-  // Project feature locations from the source photo through the same cover
-  // crop as the image. Off-screen features stay out of the tab order.
-  function pins(room, amount, scale) {
-    const {width:w,height:h}=viewport;
-    const [ox,oy] = room.origin;
-    const near = amount>.15;
-    const narrow = w < h;
-    let farEdge = -1;
-    for (const [index,pin] of room.tags.entries()) {
-      const x = ox+(room.drawWidth*pin.dataset.x/100-room.drawWidth*room.anchor[0])*scale;
-      const y = oy+(room.drawHeight*pin.dataset.y/100-room.drawHeight*room.anchor[1])*scale;
-      const center = clamp(x,pin.half+(narrow?25:12),w-pin.half-(narrow?62:55));
-      const top = clamp(y,h*.32,h*(narrow ? .6 : .72));
-      const show = near && (narrow ? narrowTags[room.el.id]===index : x > -w*.09 && x<w*.96 && center-pin.half>farEdge);
-      pin.hidden = !show;
-      if (!show) continue;
-      farEdge = center+pin.half+10;
-      pin.style.opacity = amount;
-      pin.style.left = center+"px";
-      pin.style.top = top+"px";
-    }
-  }
-
-  const cut = document.createElement("div");
-  cut.className = "section-cut";
-  cut.innerHTML = '<div class="slab"><div class="shadow"></div><div class="deck"></div><div class="soffit"><i></i><i></i><i></i></div><div class="bronze"></div></div>';
-  cut.hidden = true;
-  $(".scenery").append(cut);
-  const slab = cut.firstElementChild;
-
-  // Move the camera past the floor plates. The two rooms meet at the
-  // projection of the slab, so they remain distinct even on a slow scroll.
-  function crossFloor(from,t) {
-    const down = from === 0;
-    const y = down ? 1.26 - 1.52*ease((t-.16)/.69) : 1.26 - 1.52*ease((.84-t)/.69);
-    const front = down ? screens[from] : screens[from+1];
-    const back = down ? screens[from+1] : screens[from];
-    const {height:h}=viewport;
-    const travel = clamp(y);
-    const vertical = down ? .52 : .72;
-    const approach = .15*ease(t/.28) + (viewport.width < h ? .94 : 2.43)*ease((t-.16)/.31);
-    cut.hidden = y<-.22 || y>1.22;
-    slab.style.transform = "translate3d(0," + ((y-.052)*h).toFixed(2) + "px,0)";
-    front.el.style.opacity = 1;
-    front.el.style.clipPath = "inset(0 0 "+ ((1-travel)*100)+"% 0)";
-    front.image.style.transform = "translateY("+(-vertical*(1-travel)*h)+"px) scale("+
-      (1+(down ? approach : .11*ease(1-t)))+")";
-    back.el.style.opacity = 1;
-    back.el.style.clipPath = "inset("+(100*travel)+"% 0 0)";
-    back.image.style.transform = "translateY("+(vertical*travel*h)+"px) scale("+
-      (1+(down ? .46*ease((1-t)/.76) : .2*ease(t)))+")";
-  }
-
-  // Project the two jambs of the open front door as we step through.
-  // The view from inside the lounge is visible only through the opening.
-  function throughDoor(t) {
-    const door=screens[1], lounge=screens[2];
-    const {width:w,height:h}=viewport;
-    const walk=ease((t-.05)/.79);
-    const scale=1/(1-walk*.9);
-    const x=w*.5;
-    const y=h*.5+door.drawHeight*.165;
-    const cy=between(y,h*.5,walk);
-    const hw=door.drawWidth*.067*scale;
-    const hh=door.drawHeight*.122*scale;
-    door.image.style.transformOrigin=x+"px "+y+"px";
-    door.image.style.transform="translateY("+(cy-y)+"px) scale("+scale+")";
-    door.el.style.opacity=1;
-    lounge.el.style.clipPath="inset(" + [cy-hh,x-hw,h-cy-hh,x-hw].map(n=>Math.max(0,n)+"px").join(" ") + ")";
-    lounge.el.style.opacity=ease((t-.19)/.24);
-    const pan = (1-ease((t-.42)/.48));
-    const amount = Math.min(Math.max(0,x-hw),w*.28*pan);
-    lounge.image.style.transform="translateX("+(-amount)+"px) scale("+(1+pan*.16)+")";
-  }
-
-  function transfer(p) {
-    const from=Math.floor(p), t=p-from;
-    cut.hidden=true;
-    if (t<.0002 || t>.9998) return;
-    if (!screens[from+1].image.naturalWidth) {
-      screens[from].el.hidden=false;
-      screens[from].el.style.opacity=1;
-      return;
-    }
-    if (from===1) throughDoor(t);
-    else if (from<=6) crossFloor(from,t);
-  }
-
-
-  function paint(p) {
-    const at = Math.round(p);
-    if (at!==current) select(at);
-    const a=Math.floor(p), b=Math.min(a+1,last), t=p-a;
-    const progress = reduced.matches ? at : p;
-    const altitudeNow = Math.round(between(screens[a].floor,screens[b].floor,t));
-    text($(".level span"),altitudeNow ? names[3] : names[2]);
-    text($(".level b"),altitudeNow ? pad(altitudeNow) : "");
-    if (!clock.hidden) updateClock(progress);
-    const heading = 1-ease((progress-.11)/.16);
-    opener.style.opacity = heading;
-    opener.style.transform = "translateY("+(-24*(1-heading))+"px)";
-    opener.hidden = heading===0;
-    if (cover!==1) {
-      alternate.style.opacity=heading;
-      alternate.hidden=heading===0;
-    }
-    stage.style.setProperty("--inside",1-heading);
-    // Dusk is an optical dissolve, separate from the physical ascent.
-    const blend = ease((t-.455)/.09);
-    const defocus = reduced.matches ? 0 : 1-ease(Math.abs(progress-7.5)/.118);
-    if (defocus>0) {
-      $(".scenery").style.filter="blur("+ (defocus*10) +"px) brightness("+(1-.52*defocus)+")";
-    } else if ($(".scenery").style.filter) $(".scenery").style.filter="";
-    if (at===last) finale.style.opacity=ease((progress-7.55)/.28);
-    for (let i=0;i<screens.length;i++) {
-      const room = screens[i];
-      const d = progress-i;
-      if (Math.abs(d)>=.9998) {
-        if (!room.el.hidden) {
-          room.el.hidden = true;
-          room.tags.forEach(pin=>pin.hidden=true);
-        }
-        continue;
-      }
-      room.el.hidden = false;
-      room.el.style.clipPath="";
-      const incoming = d<0;
-      const k = Math.abs(d);
-      const zoom = ease((k-.07)/.75);
-      const scale = 1 + zoom * (incoming ? .24 : .29);
-      room.el.style.opacity = incoming ? blend : 1;
-      room.image.style.transform = "scale("+scale.toFixed(5)+")";
-      if (room.tags.length) pins(room,1-ease((k-.14)/.18),scale);
-    }
-    transfer(progress);
-    const trace = reduced.matches ? 0 : ease((p-last+.3)/.3);
-    beam.style.transform = "scaleY("+trace+")";
-    beam.style.opacity = trace*.62;
-  }
-
-  function frame() {
-    if (!scheduled) scheduled = requestAnimationFrame(draw);
-  }
-  function draw(now) {
-    scheduled=0;
-    const elapsed = Math.min(90, now-(lastTime||now-16));
-    lastTime=now;
-    if (ride) {
-      const t=clamp((now-ride.start)/ride.duration);
-      target=value=between(ride.from,ride.to,ease(t));
-      write(value);
-      if (t===1) {
-        ride=null;
-        if (automatic) wait();
-      }
-    } else {
-      target=read();
-      value += (target-value)*(reduced.matches ? 1 : 1-Math.exp(-elapsed/65));
-      if (Math.abs(target-value)<.0001) value=target;
-    }
-    paint(value);
-    if (ride || value!==target) frame();
-    else lastTime=undefined;
-  }
-
-  function stop() {
-    clearTimeout(timer);
-    clearTimeout(settle);
-    automatic=false;
-    pause.hidden=true;
-    resume.hidden=true;
-    if (ride) { ride=null; frame(); }
-  }
-  function go(to, animate=true, playing=false) {
-    if (!playing) stop();
-    clearTimeout(settle);
-    to=clamp(to,0,last);
-    const delta=to-value;
-    direction=delta>0?1:-1;
-    if (reduced.matches || !animate || Math.abs(delta)<.018) {
-      write(to);
-      paint(value=target=to);
-      if (playing) wait();
-    } else {
-      ride={start:performance.now(), from:value, to, duration:playing?2000:clamp(Math.abs(delta)*1100,380,1380)};
-      frame();
-    }
-  }
-  function wait() {
-    if (value>=last-.01) { stop(); return; }
-    timer=setTimeout(()=>go(Math.round(value)+1,true,true),2600);
-  }
-  function startAt(i) {
+}
+function advance() {
+  if (position>last-.01) {stop();return}
+  timer=setTimeout(()=>go(current+1,true,true),2500);
+}
+function play(i=0) {
+  go(i,false);
+  auto=true;
+  pause.hidden=false;
+  pause.focus({preventScroll:true});
+  timer=setTimeout(()=>go(i+1,true,true),950);
+}
+function pauseHere() {
+  go(current);
+  if (current===last) return;
+  resume.hidden=false;
+  resume.focus({preventScroll:true});
+}
+function locate() {
+  if (location.hash==="#tour") {play();return}
+  const i=stops.findIndex(s=>"#"+s.el.id===location.hash);
+  if (i>=0) {
+    stops[i].img.fetchPriority="high";
+    stops[i].img.loading="eager";
     go(i,false);
-    automatic=true;
-    pause.hidden=false;
-    pause.focus({preventScroll:true});
-    timer=setTimeout(()=>go(i+1,true,true),950);
   }
-  function play() { startAt(0); }
-  function pauseTour() {
-    go(current);
-    if (current===last) return;
-    resume.hidden=false;
-    resume.focus({preventScroll:true});
-  }
-  function locate() {
-    if (location.hash==="#tour") { play(); return; }
-    const pos=screens.findIndex(({el})=>"#"+el.id===location.hash);
-    if (pos>=0) {
-      screens[pos].image.fetchPriority="high";
-      screens[pos].image.loading="eager";
-      go(pos,false);
-    }
-  }
-  function resize() {
-    const w=stage.clientWidth,h=stage.clientHeight;
-    const previous = viewport.range ? value : null;
-    viewport.width=w;
-    viewport.height=h;
-    journey.style.height=(innerHeight+Math.round(9.4*h))+"px";
-    viewport.range=Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    const dw=Math.max(w,h*1672/941), dh=Math.max(h,w*941/1672);
-    for (const [i,room] of screens.entries()) {
-      const [x,y]=room.aim;
-      const cx=i===last ? (w<h ? .88 : .95) : x;
-      const cy=i===0 ? (w/h>1.9 ? .48 : .61) : .5;
-      const ox=clamp(x*dw-(dw-w)*cx,0,w);
-      const oy=clamp(y*dh-(dh-h)*cy,0,h);
-      room.drawWidth=dw;
-      room.drawHeight=dh;
-      room.anchor=[((dw-w)*cx+ox)/dw,((dh-h)*cy+oy)/dh];
-      room.origin=[ox,oy];
-      room.image.style.objectPosition=(cx*100)+"% "+(cy*100)+"%";
-      room.image.style.transformOrigin=ox+"px "+oy+"px";
-      room.tags.forEach(tag=>{
-        tag.hidden=false;
-        tag.half=tag.offsetWidth/2;
-        tag.hidden=true;
-      });
-      if (i===last) {
-        beam.style.left=(.841*dw-(dw-w)*cx)+"px";
-        beam.style.bottom=(.083*dh-(dh-h)*.5)+"px";
-        beam.style.height=(dh*.755)+"px";
-      }
-    }
-    if (previous!==null) write(previous);
-    paint(value=target=read());
-  }
+}
 
-  for (const link of $$("[data-lang]")) {
-    link.addEventListener("click",()=>{
-      const next=new URL(link.href);
-      next.hash=current>0 ? screens[current].el.id : "";
-      link.href=next;
-    });
-  }
-  for (const [i,button] of $$("[data-cover]").entries()) {
-    button.addEventListener("click",()=>{
-      if (i===cover) return;
-      cover=i;
-      const {cover:id, kicker, headline, action, url}=button.dataset;
-      $$("[data-cover]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
-      $(".opener h1").textContent=headline;
-      $(".opener .kicker").textContent=kicker;
-      $(".explore").textContent=action;
-      $(".explore").href=url;
-      alternate.hidden=i===1;
-      if (i!==1) {
-        alternate.src="assets/images/"+id+".webp";
-        alternate.style.opacity=1;
-      }
-    });
-  }
-  markers.forEach(btn=>btn.addEventListener("click",()=>go(Number(btn.dataset.jump))));
-  $("#replay").addEventListener("click",play);
-  // Returning to the same fragment does not fire hashchange.
-  $('#site-menu a[href$="#tour"]').addEventListener("click",event=>{
-    if (location.hash!=="#tour" || event.button || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    $("#site-menu").close();
-    play();
-  });
-  pause.addEventListener("click",pauseTour);
-  resume.addEventListener("click",()=>startAt(current));
-  altitude.addEventListener("input",()=>go(Number(altitude.value),false));
-  hours.addEventListener("input",()=>go(5+Number(hours.value)*2/270,false));
-  for (const range of [hours,altitude]) {
-    for (const type of ["touchstart","pointerdown","keydown"]) range.addEventListener(type,stop,{passive:true});
-  }
-  function leaveScene() {
-    stop();
-    if (Math.abs(value-current)>.12) go(current,false);
-  }
-  document.addEventListener("menuopen",leaveScene);
-  window.addEventListener("wheel",stop,{passive:true});
-  window.addEventListener("touchmove",stop,{passive:true});
-  window.addEventListener("keydown",event=>{
-    if ($("dialog[open]") || event.altKey || event.metaKey || event.ctrlKey) return;
-    if (event.key==="Escape" && automatic) { pauseTour(); return; }
-    if (event.target.matches("input")) return;
-    const index=Math.round(ride?.to??current);
-    const keys={ArrowLeft:index-1,ArrowRight:index+1,ArrowDown:index+1,ArrowUp:index-1,Home:0,End:last,PageUp:index-1,PageDown:index+1};
-    if (Object.hasOwn(keys,event.key)) { event.preventDefault(); go(keys[event.key]); }
-  });
-  window.addEventListener("scroll",()=>{
-    frame();
-    direction = scrollY>=previousScroll?1:-1;
-    previousScroll=scrollY;
-    clearTimeout(settle);
-    if (ride || automatic || hours.matches(":active")) return;
-    // Leave small offsets alone to let successive wheel notches build up.
-    // When a gesture ends mid-flight always settle on a readable stop.
-    settle=setTimeout(()=>{
-      const p=read(),k=Math.round(p);
-      if (ride || automatic || $("dialog[open]") || Math.abs(k-p)<.135) return;
-      const dest = direction>0 ? Math.ceil(p) : Math.floor(p);
-      go(dest);
-    },390);
-  },{passive:true});
-  window.addEventListener("resize",resize);
-  window.addEventListener("pagehide",stop);
-  window.addEventListener("hashchange",locate);
-  document.addEventListener("visibilitychange",()=>{ if (document.hidden) leaveScene(); });
-  reduced.addEventListener("change",()=>go(current,false));
-  document.documentElement.classList.add("live");
-  resize();
-  locate();
-  document.fonts.ready.then(resize);
-  // A late image should refresh a paused or partially scrubbed transition.
-  for (const room of screens) room.image.addEventListener("load",frame,{once:true});
-  screens[0].image.decode().catch(()=>{}).then(()=>{
-    screens.slice(1).forEach(s=>s.image.loading="eager");
-  });
-})();
+for (const link of $$("[data-lang]")) link.addEventListener("click",()=>{
+  const next=new URL(link.href);
+  next.hash=current?stops[current].el.id:"";
+  link.href=next;
+});
+for (const b of $$("[data-go]")) b.addEventListener("click",()=>{
+  b.closest("dialog")?.close();
+  go(+b.dataset.go);
+});
+for (const b of $$("[data-play]")) b.addEventListener("click",()=>{
+  b.closest("dialog")?.close();
+  play();
+});
+for (const b of $$("[data-move]")) b.addEventListener("click",()=>go((flight?.dest??current)+Number(b.dataset.move)));
+pause.addEventListener("click",pauseHere);
+resume.addEventListener("click",()=>play(current));
+altitude.addEventListener("input",()=>go(+altitude.value,false));
+altitude.addEventListener("pointerdown",stop);
+altitude.addEventListener("pointermove",e=>{
+  if (e.pointerType!=="mouse") return;
+  const box=rail.getBoundingClientRect();
+  const k=Math.round(clamp((e.clientY-box.top)/box.height)*last);
+  labels.forEach((el,i)=>el.classList.toggle("pointed",k===i));
+});
+altitude.addEventListener("pointerleave",()=>labels.forEach(el=>el.classList.remove("pointed")));
+
+window.addEventListener("keydown",e=>{
+  if ($("dialog[open]") || e.ctrlKey || e.altKey || e.metaKey || e.target.matches("input")) return;
+  if (e.key==="Escape" && auto) {pauseHere();return}
+  const k=flight?.dest??current;
+  const keys={Home:0,End:last,PageUp:k-1,PageDown:k+1,ArrowUp:k-1,ArrowLeft:k-1,ArrowDown:k+1,ArrowRight:k+1};
+  if (Object.hasOwn(keys,e.key)) {e.preventDefault();go(keys[e.key])}
+});
+
+function interrupt() {
+  stop();
+  if (Math.abs(position-current)>.03) go(current,false);
+}
+document.addEventListener("menuopen",interrupt);
+let swiping=false;
+function settleScroll() {
+  clearTimeout(settle);
+  if (swiping||flight||auto||$("dialog[open]")) return;
+  settle=setTimeout(()=>{
+    const p=read(),dist=Math.abs(Math.round(p)-p);
+    if (flight||auto||$("dialog[open]")||dist<.002) return;
+    const landing=dist<.075?Math.round(p):direction>0?Math.ceil(p):Math.floor(p);
+    go(landing);
+  },330);
+}
+// On some phones the last touchmove arrives after the last scroll event.
+// Wait for release before choosing a floor, then allow for inertial scrolling.
+window.addEventListener("touchmove",()=>{swiping=true;stop()},{passive:true});
+function release() {
+  if (!swiping) return;
+  swiping=false;
+  settleScroll();
+}
+window.addEventListener("touchend",release,{passive:true});
+window.addEventListener("touchcancel",release,{passive:true});
+window.addEventListener("wheel",()=>{stop();settleScroll()},{passive:true});
+window.addEventListener("scroll",()=>{
+  direction=scrollY>=previousScroll?1:-1;
+  previousScroll=scrollY;
+  schedule();
+  settleScroll();
+},{passive:true});
+window.addEventListener("hashchange",locate);
+window.addEventListener("resize",measure);
+// Dynamic viewport units can settle after the rotation event on mobile.
+// Measure the fixed stage again once the browser has set its new bounds.
+new ResizeObserver(()=>{
+  if (stage.clientWidth!==w || stage.clientHeight!==h) measure();
+}).observe(stage);
+window.addEventListener("pagehide",stop);
+document.addEventListener("visibilitychange",()=>{if (document.hidden) interrupt()});
+reduced.addEventListener("change",()=>go(current,false));
+document.documentElement.classList.add("live");
+measure();
+locate();
+document.fonts.ready.then(measure);
+for (const s of stops) s.img.addEventListener("load",schedule);
+stops[0].img.decode().catch(()=>{}).then(()=>{
+  stops.slice(1).forEach(s=>s.img.loading="eager");
+});
