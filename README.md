@@ -2,6 +2,17 @@
 
 A static studio site with an interactive black mannequin. The default view is Contact. Work and Studio use hash links, so all three views run on a static file host.
 
+## Layout previews
+
+These design renders show the resting pose. Open the site to try the interactive model.
+
+[Desktop](docs/desktop.png) · [Phone](docs/mobile.png)
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/mobile.png">
+  <img src="docs/desktop.png" alt="QUPER contact page with service options beside a glossy black portrait">
+</picture>
+
 ## Run
 
 Open `index.html` or serve the repository root with any static web server. One option is `python3 -m http.server 3000`, then open [localhost](http://localhost:3000). The site has no build step or external runtime dependencies.
