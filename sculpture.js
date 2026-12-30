@@ -200,21 +200,6 @@
     }
   }
 
-  // Metallic brown with deep shadows and warm, pale reflections.
-  const SPILL = [19, 10, 6];
-  function metallicBrown(r, g, b, y, edge) {
-    const intensity = .25 * r + .6 * g + .15 * b;
-    const base = 72 + 34 * y;
-    const tone = base + (271 - base) * intensity / (intensity + 24) - 95 * edge;
-    const highlight = smooth(163, 265, tone);
-    return [
-      1.04 * tone - 36 + 38 * highlight + .06 * (r - intensity),
-      .67 * tone - 26 + 104 * highlight + .06 * (g - intensity),
-      .42 * tone - 14 + 130 * highlight + .06 * (b - intensity),
-      255
-    ];
-  }
-
   // Studio lights mapped to a hemisphere of normals with an equal-area projection.
   function finish(x, y, head) {
     const r2 = x*x + y*y;
@@ -223,9 +208,9 @@
     const top = smooth(-.08, .71, y);
     const pearl = edge * (.32 + .72 * top);
     const sky = .62 * bell((y - .64) / .29) + .34 * bell((x + .55) / .32);
-    let r = sky * 18 + pearl * 139;
-    let g = sky * 22 + pearl * 160;
-    let b = sky * 38 + pearl * 227;
+    let r = 10 + sky * 18 + pearl * 139;
+    let g = 11 + sky * 22 + pearl * 160;
+    let b = 19 + sky * 38 + pearl * 227;
 
     const light = (value, red, green, blue) => {
       r += value * red;
@@ -266,7 +251,7 @@
       light(softbox(.463, .027, .111, .141, -.38), 13, 17, 41);
       light(softbox(.047, .522, .135, .069, -.415), 20, 31, 63);
       light(softbox(.044, .659, .045, .013, -.42), 255, 252, 230);
-      return metallicBrown(r, g, b, y, edge);
+      return [r,g,b,255];
     }
     const u = x + .513 - y * .461 + .071 * y * y;
     const power = bell((y + .015) / .36);
@@ -275,7 +260,7 @@
     light(bell((u - .047) / .103) * power, 0, 226, 177);
     light(bell((u + .073) / .068) * power, 255, 134, 10);
     light(bell((u + .011) / .052) * power, 243, 199, 116);
-    return metallicBrown(r, g, b, y, edge);
+    return [r,g,b,255];
   }
 
   function studio(width) {
@@ -338,7 +323,8 @@
             const t1 = t0 + 4 * size;
             const row0 = map[t0] + (map[t0 + 4] - map[t0]) * dx;
             const row1 = map[t1] + (map[t1 + 4] - map[t1]) * dx;
-            surface[p*4 + channel] = (row0 + (row1 - row0) * dy) * shade + glow * SPILL[channel];
+            const tint = channel === 0 ? 29 : channel === 1 ? 58 : 113;
+            surface[p*4 + channel] = (row0 + (row1 - row0) * dy) * shade + glow * tint;
           }
           surface[p*4+3] = 255;
         }
@@ -429,7 +415,7 @@
 
       void main() {
         vec3 ink = texture2D(atlas, uv).rgb * lighting.x;
-        vec3 spill = vec3(${SPILL.join(", ")}) * (lighting.y / 255.0);
+        vec3 spill = vec3(29.0, 58.0, 113.0) * (lighting.y / 255.0);
         gl_FragColor = vec4(ink + spill, 1.0);
       }
     `);
