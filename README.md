@@ -1,6 +1,6 @@
 # QUPER
 
-A static studio site with an interactive gold mannequin. The default view is Contact. Work and Studio use hash links, so all three views run on a static file host.
+A static studio site with an interactive metallic brown mannequin. The default view is Contact. Work and Studio use hash links, so all three views run on a static file host.
 
 ## Layout previews
 
@@ -10,7 +10,7 @@ These design renders show the resting pose. Open the site to try the interactive
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/mobile.png">
-  <img src="docs/desktop.png" alt="QUPER contact page with service options beside a glossy gold portrait">
+  <img src="docs/desktop.png" alt="QUPER contact page with service options beside a metallic brown portrait">
 </picture>
 
 ## Run
