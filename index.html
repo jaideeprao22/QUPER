@@ -1,126 +1,152 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3f4fa">
-    <meta name="description" content="Start a conversation with QUPER, an independent design and motion studio.">
-    <title>Contact — QUPER</title>
-    <link rel="icon" href="mark.svg" type="image/svg+xml">
-    <link rel="preload" href="fonts/DM-Sans.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <script src="site.js" defer></script>
-    <script src="sculpture.js" defer></script>
-    <noscript><style>.menu, .links, .inquiry .action, .services {display:none} .email{display:inline-flex}</style></noscript>
-  </head>
-  <body>
+<html lang="en" class="tour page-index">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2f57">
+  <meta name="description" content="Travel through QUPER in Verbier, from the fireside lounge to the roof terrace. Explore the chalets, compare floor plans and request a private viewing.">
+  <title>Alpine Chalets in Verbier — QUPER</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/tour.css">
+  <script defer src="scripts/common.js"></script>
+  <script defer src="scripts/tour.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="utility"><span>Luxury alpine living</span><div><button type="button" data-open="search" aria-label="Search" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
+  <button type="button" data-open="saved" aria-label="My chalets" aria-haspopup="dialog"><svg class="icon i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.6" r="4.1"/><path d="M3.8 21c.9-4.6 4.8-7.1 8.2-7.1s7.3 2.5 8.2 7.1"/></svg></button>
+  <button type="button" class="language" data-open="languages" aria-label="Language · EN" aria-haspopup="dialog"><svg class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="3.4" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>EN</span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+    <nav class="main-nav" aria-label="Main">
+      <a class="brand" href="index.html" aria-label="QUPER home">QUPER</a>
+      <div class="nav-links"><a href="residences.html" class="active">Chalets</a><a href="amenities.html">Amenities</a><a href="architecture.html">Architecture</a><a href="location.html">Location</a><a href="gallery.html">Gallery</a></div>
+      <a class="head-book" href="viewing.html">Book a viewing</a>
+      <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="site-menu" data-open="site-menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
+    </nav>
+  </header>
+  <main id="main" class="journey" tabindex="-1">
     <div class="stage">
-      <header>
-        <a class="brand" href="#contact" aria-label="QUPER home">
-          <svg viewBox="0 0 157 36" fill="currentColor" aria-hidden="true">
-            <path fill-rule="evenodd" d="M17.3 1C7.7 1 1 7.5 1 16.5S7.7 32 17.3 32c2.4 0 4.8-.4 6.8-1.2l4.2 4.2h9.1l-7.7-7.7A15 15 0 0 0 33.6 16.5C33.6 7.5 27 1 17.3 1Zm0 6.8c5.1 0 8.8 3.7 8.8 8.7q0 3.15-1.7 5.5L20 17.6h-9l7.5 7.5l-1.2 .1c-5 0-8.7-3.7-8.7-8.7s3.7-8.7 8.7-8.7Z"/>
-            <path d="M36 1.6h7.6v16.8c0 4.5 2.3 6.7 6.6 6.7s6.5-2.2 6.5-6.7V1.6h7.5v17c0 8.5-5.5 13.4-14 13.4S36 27.1 36 18.6Z"/>
-            <path fill-rule="evenodd" d="M68 1.6h15.4c7.1 0 11.9 4 11.9 10.5s-4.8 10.6-11.9 10.6h-7.9v8.7H68Zm7.5 6.5v8.1h7.6c2.9 0 4.6-1.5 4.6-4.1s-1.7-4-4.6-4Z"/>
-            <path d="M98 1.6h24.8v6.5h-17.4v5h15.4v6.3h-15.4v5.5h17.7v6.5H98Z"/>
-            <path fill-rule="evenodd" d="M126.8 1.6H143c7 0 11.4 4 11.4 10.2c0 4.4-2.4 7.9-6.6 9.4l8.2 10.2h-9.3l-7.2-9.3h-5.3v9.3h-7.4Zm7.4 6.5v7.6h8.1c2.7 0 4.5-1.5 4.5-3.8s-1.8-3.8-4.5-3.8Z"/>
-          </svg>
-        </a>
-        <button type="button" class="menu" aria-expanded="false" aria-controls="navigation">Menu <i aria-hidden="true"></i></button>
-        <nav class="links" id="navigation" aria-label="Main">
-          <a href="#work">Work</a>
-          <a href="#studio">Studio</a>
-          <a href="#contact" aria-current="page">Contact</a>
-        </nav>
-        <a class="email" id="email" href="mailto:hello@quper.example">Email us <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-      </header>
-
-      <main id="main">
-        <section id="contact" class="panel">
-          <h1 id="headline">Let’s work<br>together<span class="period">.</span></h1>
-          <div class="inquiry">
-            <p class="intro">Tell us about your idea. We’ll get back to you within two business days.</p>
-            <fieldset class="services" id="services">
-              <legend>What do you need?</legend>
-              <div class="choices">
-                <label><input type="checkbox" name="service" value="Branding"><span>Branding<i aria-hidden="true"></i></span></label>
-                <label><input type="checkbox" name="service" value="Web design"><span>Web design<i aria-hidden="true"></i></span></label>
-                <label><input type="checkbox" name="service" value="Motion"><span>Motion<i aria-hidden="true"></i></span></label>
-                <label><input type="checkbox" name="service" value="Other"><span>Other<i aria-hidden="true"></i></span></label>
-              </div>
-            </fieldset>
-            <div class="action">
-              <button type="button" class="primary" data-inquire>Start a project <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
-              <button type="button" class="understated" id="clear" hidden>Clear selection</button>
-            </div>
-          </div>
-        </section>
-        <section id="work" class="panel" hidden>
-          <h1>Selected<br>work<span class="period">.</span></h1>
-          <div class="support">
-            <div class="projects">
-              <details>
-                <summary><span>Stillwater</span><small>Identity, Packaging</small></summary>
-                <p>A set of refillable soap bottles with a tactile label system. Each scent has a different embossed pattern, so you can tell them apart by touch.</p>
-              </details>
-              <details>
-                <summary><span>Garden Hours</span><small>Web design</small></summary>
-                <p>A digital field guide for a botanical garden. Visitors can build a walking route around what’s in bloom this week.</p>
-              </details>
-              <details>
-                <summary><span>Interval</span><small>Art direction, Motion</small></summary>
-                <p>A flexible identity for an independent dance festival. The poster lettering stretches to the timing of each performance.</p>
-              </details>
-            </div>
-            <a class="primary" href="#contact">Start a project <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-          </div>
-        </section>
-        <section id="studio" class="panel" hidden>
-          <h1>Our studio<span class="period">.</span></h1>
-          <div class="support">
-            <div class="studio-copy">
-              <p>QUPER is a small team of designers, developers and motion artists based in Lisbon.</p>
-              <p>We work with founders and in-house teams on identities, websites and moving images. We like to get a working prototype in your hands early, while there’s still room to play.</p>
-            </div>
-            <a class="primary" href="#contact">Get in touch <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-          </div>
-        </section>
-        <figure class="portrait" id="portrait" aria-label="Interactive sculpture">
-          <div class="sculpture">
-            <img src="portrait.png" alt="A polished black mannequin catching ribbons of blue and opal light." width="1130" height="1000" fetchpriority="high">
-            <canvas aria-hidden="true"></canvas>
-          </div>
-          <div class="motion-tools" hidden>
-            <button type="button" id="play" aria-label="Start automatic rotation">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M7 4.5 20 12 7 19.5Z"/><path class="pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-            </button>
-            <input type="range" aria-label="Turn mannequin" min="-65" max="65" value="-37" step="1">
-          </div>
-        </figure>
-      </main>
-    </div>
-
-    <dialog id="brief" aria-labelledby="brief-title">
-      <div class="sheet">
-        <button type="button" class="close" aria-label="Close project inquiry"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
-        <h2 id="brief-title">Your project<span class="period">.</span></h2>
-        <form id="request">
-          <button type="button" class="summary" aria-label="Edit services"><span id="chosen"></span> <u>Edit</u></button>
-          <label>Your name<input name="name" type="text" autocomplete="name" required maxlength="80"></label>
-          <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
-          <label>What do you have in mind?<textarea name="message" rows="4" required maxlength="1000"></textarea></label>
-          <button class="primary" type="submit">Prepare email <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></button>
-        </form>
-        <div id="draft" hidden>
-          <p>Send this draft to <strong id="recipient"></strong> from your email app.</p>
-          <pre></pre>
-          <div class="action">
-            <a class="primary" id="compose">Open email app <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
-            <button type="button" class="understated" id="copy">Copy text</button>
-          </div>
-          <button type="button" class="understated" id="edit">Back to editing</button>
-          <p role="status"></p>
+      <div class="scenery">
+        <figure class="scene scene-sky" id="arrival" data-title="The valley" data-floor="0" data-note="" data-caption="" data-x="50" data-y="87" aria-hidden="true">
+      <img src="assets/images/sky.webp" width="1672" height="941" alt="A cedar and glass chalet tower against the deep blue alpine sky" fetchpriority="high" decoding="async" >
+    </figure>
+<figure class="scene scene-entry" id="entrance" data-title="Entrance" data-floor="0" data-note="24-hour ski valet" data-caption="" data-x="50" data-y="65" aria-hidden="true">
+      <img src="assets/images/entry.webp" width="1672" height="941" alt="An avenue of lanterns leading to open doors and a fire in the lounge" loading="lazy" decoding="async" >
+    </figure>
+<figure class="scene scene-library" id="library" data-title="Lounge" data-floor="1" data-note="Residents’ club" data-caption="" data-x="73" data-y="61" aria-hidden="true">
+      <img src="assets/images/library.webp" width="1672" height="941" alt="A double-height bookcase, log fire and leather seats beside snowy trees" loading="lazy" decoding="async" >
+    </figure>
+<figure class="scene scene-spa" id="pool" data-title="Spa" data-floor="2" data-note="18-metre mineral pool" data-caption="" data-x="62" data-y="63" aria-hidden="true">
+      <img src="assets/images/spa.webp" width="1672" height="941" alt="Still water and a valley view through the spa’s full-height windows" loading="lazy" decoding="async" >
+    </figure>
+<figure class="scene scene-facade" id="facade" data-title="Façade" data-floor="5" data-note="18 private homes" data-caption="" data-x="55" data-y="53" aria-hidden="true">
+      <img src="assets/images/facade.webp" width="1672" height="941" alt="An upward view of snow resting along the rounded bronze balconies" loading="lazy" decoding="async" >
+    </figure>
+<figure class="scene scene-suite" id="ridge" data-title="Residence" data-floor="7" data-note="194 m² · 3 bedrooms" data-caption="Three-bedroom residence" data-x="64" data-y="50" aria-hidden="true">
+      <img src="assets/images/suite.webp" width="1672" height="941" alt="Sun falling across the Ridge living room and its wraparound mountain view" loading="lazy" decoding="async" >
+    </figure>
+<figure class="scene scene-penthouse" id="summit" data-title="Panorama" data-floor="10" data-note="284 m² · 4 bedrooms" data-caption="Private full-floor penthouse" data-x="65" data-y="52" aria-hidden="true">
+      <img src="assets/images/penthouse.webp" width="1672" height="941" alt="A linen bed and a wide view of the high peaks in the evening sun" loading="lazy" decoding="async" >
+    </figure>
+<figure class="scene scene-terrace" id="terrace" data-title="Rooftop" data-floor="11" data-note="Residents’ terrace" data-caption="The roof terrace" data-x="65" data-y="59" aria-hidden="true">
+      <img src="assets/images/terrace.webp" width="1672" height="941" alt="A fire bowl on the high terrace as the valley lights come on below" loading="lazy" decoding="async" >
+    </figure>
+<figure class="scene scene-tower" id="dusk" data-title="Summit level" data-floor="11" data-note="" data-caption="" data-x="76" data-y="48" aria-hidden="true">
+      <img src="assets/images/tower.webp" width="1672" height="941" alt="A tiered glass and cedar residence among snow-covered firs at dusk" loading="lazy" decoding="async" >
+    </figure>
+        <img id="alternate" alt="" hidden>
+        <div class="light-beam"></div>
+      </div>
+      <div class="stage-shade"></div>
+      <div class="opener">
+        <div class="hero-copy">
+          <p class="kicker">Upper Valley</p>
+          <h1>AT HOME IN THE ALPS.</h1>
+        </div>
+        <div class="hero-dots" role="group" aria-label="Featured views">
+          <button type="button" data-cover="verbier" data-kicker="Val de Bagnes" data-headline="THE VILLAGE BELOW." data-action="Explore Verbier" data-url="location.html" aria-label="Above the village" aria-pressed="false"></button><button type="button" data-cover="sky" data-kicker="Upper Valley" data-headline="AT HOME IN THE ALPS." data-action="Explore the chalets" data-url="residences.html" aria-label="The tower" aria-pressed="true"></button><button type="button" data-cover="dining" data-kicker="The Collection" data-headline="NATURAL INTERIORS." data-action="View the gallery" data-url="gallery.html" aria-label="Breakfast in the Larch" aria-pressed="false"></button>
+        </div>
+        <a href="residences.html" class="explore">Explore the chalets</a>
+      </div>
+      <div class="callouts">
+        <a class="pin" data-stop="1" data-x="32" data-y="76" href="amenities.html#services" hidden><span>Ski valet</span></a><a class="pin" data-stop="1" data-x="66" data-y="65" href="location.html#arrival" hidden><span>Private arrival</span></a><a class="pin" data-stop="2" data-x="25" data-y="66" href="location.html" hidden><span>Valley views</span></a><a class="pin" data-stop="2" data-x="54" data-y="56" href="amenities.html#library" hidden><span>Library</span></a><a class="pin" data-stop="2" data-x="83" data-y="68" href="amenities.html#library" hidden><span>Stone hearth</span></a><a class="pin" data-stop="3" data-x="37" data-y="71" href="amenities.html#spa" hidden><span>Mineral pool</span></a><a class="pin" data-stop="3" data-x="73" data-y="52" href="amenities.html#spa" hidden><span>Sun deck</span></a><a class="pin" data-stop="4" data-x="59" data-y="48" href="architecture.html" hidden><span>Bronze and cedar</span></a><a class="pin" data-stop="5" data-x="58" data-y="53" href="residences.html#ridge" hidden><span>The Ridge</span></a><a class="pin" data-stop="6" data-x="71" data-y="53" href="residences.html#summit" hidden><span>The Summit</span></a><a class="pin" data-stop="7" data-x="39" data-y="58" href="location.html" hidden><span>Valley lights</span></a><a class="pin" data-stop="7" data-x="70" data-y="68" href="amenities.html#terrace" hidden><span>Fire circle</span></a>
+      </div>
+      <div class="altitude">
+        <span class="rail-cap">02</span>
+        <span class="rail-track"></span>
+        <span class="rail-name">Altitude</span>
+        <span class="rail-marker"></span>
+        <span class="rail-current">01</span>
+        <span class="rail-fact" hidden>194 m²<small>Interior</small></span>
+        <input type="range" id="altitude" min="0" max="8" step="1" value="0" aria-label="Altitude" aria-valuetext="The valley">
+      </div>
+      <div class="floor">
+        <p class="zone">Valley level</p>
+        <p class="level"><span></span><b></b></p>
+      </div>
+      <div class="note" hidden><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span></span></div>
+      <nav class="story-nav" aria-label="Tour stops" hidden>
+        <button type="button" data-jump="1" aria-label="Entrance"></button><button type="button" data-jump="2" aria-label="Lounge"></button><button type="button" data-jump="3" aria-label="Spa"></button><button type="button" data-jump="4" aria-label="Façade"></button><button type="button" data-jump="5" aria-label="Residence"></button><button type="button" data-jump="6" aria-label="Panorama"></button><button type="button" data-jump="7" aria-label="Rooftop"></button>
+      </nav>
+      <div class="clock" hidden>
+        <p class="clock-caption"></p>
+        <div class="clock-scale">
+          <span>16:00</span><span>17:30</span><span>19:00</span><span>20:30</span>
+          <i></i><div class="clock-time"></div>
+          <input type="range" id="hours" aria-label="Time of day" min="0" max="270" value="0">
         </div>
       </div>
-    </dialog>
-  </body>
+      <div class="finale" hidden>
+        <div class="hero-copy">
+          <p class="kicker">Summit Level</p>
+          <h2>YOUR PLACE<br>ON THE RIDGE.</h2>
+          <p class="closing-copy">Eighteen private chalets overlooking the Val de Bagnes.</p>
+          <a class="private" href="viewing.html">Book a private viewing</a>
+        </div>
+        <div class="finish-actions"><a href="residences.html">Explore the chalets</a><button type="button" id="replay">Virtual tour</button></div>
+      </div>
+      <button type="button" class="plans-button" aria-label="Floor plans" aria-haspopup="dialog" data-open="plan-list"><i></i><i></i><i></i></button>
+      <button type="button" class="playback pause" hidden aria-label="Pause tour"><svg class="icon i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5.3 4h4.1v16H5.3zm9.3 0h4.1v16h-4.1z"/></svg></button>
+      <button type="button" class="playback resume" hidden aria-label="Resume tour"><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6.6 3.8c0-.72.57-.99 1.2-.6l13.1 8.12c.65.42.65 1.03 0 1.42L7.8 20.8c-.63.39-1.2.12-1.2-.61Z"/></svg></button>
+      <p role="status" class="visually-hidden" id="tour-status"></p>
+    </div>
+    <dialog class="panel" id="plan-list" aria-labelledby="plans-label">
+    <div class="panel-heading"><h2 id="plans-label">Floor plans</h2>
+      <button data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div class="options">
+      <a href="residences.html?plan=larch#larch">The Larch<small>2 bedrooms · 126 m²</small><svg class="icon i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h9m5 0h4M12 14V3M7 8h5"/></svg></a><a href="residences.html?plan=ridge#ridge">The Ridge<small>3 bedrooms · 194 m²</small><svg class="icon i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h9m5 0h4M12 14V3M7 8h5"/></svg></a><a href="residences.html?plan=summit#summit">The Summit<small>4 bedrooms · 284 m²</small><svg class="icon i-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h18v18H3zM3 14h9m5 0h4M12 14V3M7 8h5"/></svg></a>
+    </div>
+  </dialog>
+  </main>
+
+  <dialog class="site-menu" id="site-menu" aria-label="Menu">
+    <div class="menu-top"><a class="brand" href="index.html" aria-label="QUPER home">QUPER</a><button type="button" data-close aria-label="Close menu"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <nav class="mobile-nav" aria-label="Menu"><a href="index.html#tour">Virtual tour</a><a href="residences.html" class="active">Chalets</a><a href="amenities.html">Amenities</a><a href="architecture.html">Architecture</a><a href="location.html">Location</a><a href="gallery.html">Gallery</a><a href="viewing.html">Book a viewing <svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+    <div class="menu-tools"><button type="button" data-open="search" aria-label="Search" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
+  <button type="button" data-open="saved" aria-label="My chalets" aria-haspopup="dialog"><svg class="icon i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.6" r="4.1"/><path d="M3.8 21c.9-4.6 4.8-7.1 8.2-7.1s7.3 2.5 8.2 7.1"/></svg></button>
+  <button type="button" class="language" data-open="languages" aria-label="Language · EN" aria-haspopup="dialog"><svg class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="3.4" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>EN</span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </dialog><dialog class="panel" id="search" aria-labelledby="search-label">
+    <div class="panel-heading"><h2 id="search-label">Search</h2><button data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <label class="search-box"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg><input type="search" aria-label="Search QUPER" placeholder="Search QUPER" autocomplete="off" autofocus></label>
+  <div id="search-results" class="options"><a href="index.html">Tower tour<small>Virtual tour</small></a><a href="residences.html">Chalets<small>Floor plans</small></a><a href="residences.html#larch">The Larch<small>2 bedrooms</small></a><a href="residences.html#ridge">The Ridge<small>3 bedrooms</small></a><a href="residences.html#summit">The Summit<small>4 bedrooms</small></a><a href="amenities.html">Amenities<small>Resident services</small></a><a href="amenities.html#library">Fireside library<small>Lounge</small></a><a href="amenities.html#spa">Mineral spa<small>Pool &amp; sauna</small></a><a href="amenities.html#terrace">Roof terrace<small>Private dining</small></a><a href="architecture.html">Architecture<small>Building directory</small></a><a href="location.html">Location<small>Verbier</small></a><a href="location.html#arrival">Getting here<small>Travel</small></a><a href="gallery.html">Gallery<small>Photographs</small></a><a href="viewing.html">Book a viewing<small>In person or video tour</small></a></div>
+  <p id="empty-search" role="status" hidden>No results. Try a different word.</p>
+  </dialog><dialog class="panel" id="saved" aria-labelledby="saved-label">
+    <div class="panel-heading"><h2 id="saved-label">My chalets</h2><button data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <p id="no-saved">Save a chalet from the collection to keep its details here on this device.</p>
+  <div class="options"><a href="residences.html#larch" data-saved="larch" hidden>The Larch<small>2 bedrooms · 126 m²</small></a><a href="residences.html#ridge" data-saved="ridge" hidden>The Ridge<small>3 bedrooms · 194 m²</small></a><a href="residences.html#summit" data-saved="summit" hidden>The Summit<small>4 bedrooms · 284 m²</small></a></div>
+  <a class="button dark" href="residences.html">Explore the chalets <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </dialog><dialog class="panel" id="languages" aria-labelledby="languages-label">
+    <div class="panel-heading"><h2 id="languages-label">Language</h2><button data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <div class="options">
+    <a lang="en" data-lang="en" href="index.html">English</a>
+    <a lang="fr" data-lang="fr" href="index-fr.html">Français</a>
+  </div>
+  </dialog>
+  <noscript><nav class="fallback-nav" aria-label="More pages"><a href="residences.html" class="active">Chalets</a><a href="amenities.html">Amenities</a><a href="architecture.html">Architecture</a><a href="location.html">Location</a><a href="gallery.html">Gallery</a></nav></noscript>
+
+</body>
 </html>

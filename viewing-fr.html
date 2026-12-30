@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr" class="inside page-viewing">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2f57">
+  <meta name="description" content="Demandez une visite privée à Verbier ou par vidéo. Choisissez votre chalet et votre créneau en heure suisse.">
+  <title>Réserver une visite — QUPER</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/inside.css">
+  <script defer src="scripts/common.js"></script>
+  <script defer src="scripts/viewing.js"></script>
+</head>
+<body id="top">
+  <a href="#main" class="skip">Aller au contenu</a>
+  <header class="site-header">
+    <div class="utility"><span>L’art de vivre alpin</span><div><button type="button" data-open="search" aria-label="Rechercher" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
+  <button type="button" data-open="saved" aria-label="Mes chalets" aria-haspopup="dialog"><svg class="icon i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.6" r="4.1"/><path d="M3.8 21c.9-4.6 4.8-7.1 8.2-7.1s7.3 2.5 8.2 7.1"/></svg></button>
+  <button type="button" class="language" data-open="languages" aria-label="Langue · FR" aria-haspopup="dialog"><svg class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="3.4" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>FR</span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a class="brand" href="index-fr.html" aria-label="Accueil QUPER">QUPER</a>
+      <div class="nav-links"><a href="residences-fr.html">Chalets</a><a href="amenities-fr.html">Services</a><a href="architecture-fr.html">Architecture</a><a href="location-fr.html">Situation</a><a href="gallery-fr.html">Galerie</a></div>
+      <a class="head-book" href="viewing-fr.html" aria-current="page">Réserver une visite</a>
+      <button type="button" class="menu-toggle" aria-label="Menu" aria-controls="site-menu" data-open="site-menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
+    </nav>
+  </header>
+  <main id="main" class="viewing-layout">
+    <picture class="viewing-photo">
+      <source media="(max-width: 860px)" srcset="assets/images/tower.webp">
+      <img width="941" height="1672" src="assets/images/tower-portrait.webp" alt="Les terrasses de QUPER parmi les sapins de Verbier au crépuscule" fetchpriority="high">
+    </picture>
+    <div class="booking">
+      <div class="booking-intro">
+        <p class="overline">Visites privées <span id="step-count">01 / 02</span></p>
+        <h1>Réserver une <em>visite</em></h1>
+      </div>
+      <noscript>Activez JavaScript pour choisir une date et demander une visite.</noscript>
+      <form id="visit" hidden data-days="60" method="post" action="api/viewings">
+        <section id="visit-options" aria-label="Votre visite">
+          <fieldset class="choices visit-kind">
+            <legend class="visually-hidden">Format de visite</legend>
+            <label><input type="radio" name="format" value="person" checked><span><svg class="icon i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg> Sur place</span></label>
+            <label><input type="radio" name="format" value="video"><span><svg class="icon i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg> Visite vidéo</span></label>
+          </fieldset>
+          <label class="field">Chalet<select name="home">
+            <option value="all">Tous les chalets</option>
+            <option value="larch">The Larch · 2 chambres</option><option value="ridge">The Ridge · 3 chambres</option><option value="summit">The Summit · 4 chambres</option>
+          </select></label>
+          <div class="date-carousel">
+            <div class="date-nav"><span id="month-label" aria-live="polite"></span>
+              <button id="earlier" type="button" aria-label="Dates précédentes"><svg class="icon i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H4m7-7-7 7 7 7"/></svg></button>
+              <button id="later" type="button" aria-label="Dates suivantes"><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            </div>
+            <fieldset class="choices" id="dates"><legend class="visually-hidden">Date souhaitée</legend></fieldset>
+          </div>
+          <fieldset class="time-set"><legend>Horaire souhaité <small>Heure de Verbier</small></legend>
+            <div class="choices"><label><input type="radio" name="time" value="10:00" checked><span>10:00</span></label><label><input type="radio" name="time" value="13:00" ><span>13:00</span></label><label><input type="radio" name="time" value="16:00" ><span>16:00</span></label></div>
+          </fieldset>
+          <button class="button dark" type="button" id="continue">Continuer <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </section>
+        <section id="visit-contact" aria-label="Vos coordonnées" hidden>
+          <div class="review"><div><p id="chosen-place"></p><p id="chosen-time"></p></div>
+          <button id="edit" type="button">Modifier</button></div>
+          <label class="field">Nom complet<input name="name" type="text" required maxlength="100" autocomplete="name" placeholder="Alex Morgan"></label>
+          <label class="field">Adresse e-mail<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="alex@example.com"></label>
+          <label class="field"><span>Message <small>Facultatif</small></span><textarea name="message" maxlength="1200" rows="3" placeholder="Que souhaitez-vous préparer pour votre visite ?"></textarea></label>
+          <p class="notice">Démo. Utilisez des données fictives. Les demandes sont conservées sur le serveur du site. Aucun e-mail n’est envoyé et aucune visite n’est confirmée.</p>
+          <p id="form-error" role="alert" hidden></p>
+          <button type="submit" class="button dark" id="send">Demander une visite <svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+        </section>
+      </form>
+      <section id="receipt" hidden>
+        <span class="circle"><svg class="icon i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 6 6L21 5"/></svg></span>
+        <h2 tabindex="-1"></h2>
+        <p id="receipt-copy"></p>
+        <p id="receipt-details"></p>
+        <p id="reference"></p>
+        <div class="receipt-actions">
+          <a id="save-draft" class="button dark" download="QUPER-viewing.txt">Enregistrer <svg class="icon i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v14M6 10l6 6 6-6M4 16v5h16v-5"/></svg></a>
+          <a class="button outline" href="index-fr.html">Retour à la visite <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        </div>
+        <button type="button" class="line-link" id="another">Nouvelle demande <svg class="icon i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 .9 7.1M3.7 4v6.5H10"/></svg></button>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="site-menu" id="site-menu" aria-label="Menu">
+    <div class="menu-top"><a class="brand" href="index-fr.html" aria-label="Accueil QUPER">QUPER</a><button type="button" data-close aria-label="Fermer le menu"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <nav class="mobile-nav" aria-label="Menu"><a href="index-fr.html#tour">Visite virtuelle</a><a href="residences-fr.html">Chalets</a><a href="amenities-fr.html">Services</a><a href="architecture-fr.html">Architecture</a><a href="location-fr.html">Situation</a><a href="gallery-fr.html">Galerie</a><a href="viewing-fr.html">Réserver une visite <svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></nav>
+    <div class="menu-tools"><button type="button" data-open="search" aria-label="Rechercher" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
+  <button type="button" data-open="saved" aria-label="Mes chalets" aria-haspopup="dialog"><svg class="icon i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.6" r="4.1"/><path d="M3.8 21c.9-4.6 4.8-7.1 8.2-7.1s7.3 2.5 8.2 7.1"/></svg></button>
+  <button type="button" class="language" data-open="languages" aria-label="Langue · FR" aria-haspopup="dialog"><svg class="icon i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="3.4" ry="9.6"/><path d="M2.4 12h19.2"/></svg><span>FR</span><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </dialog><dialog class="panel" id="search" aria-labelledby="search-label">
+    <div class="panel-heading"><h2 id="search-label">Rechercher</h2><button data-close aria-label="Fermer"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <label class="search-box"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg><input type="search" aria-label="Rechercher dans QUPER" placeholder="Rechercher dans QUPER" autocomplete="off" autofocus></label>
+  <div id="search-results" class="options"><a href="index-fr.html">Visite de la tour<small>Visite virtuelle</small></a><a href="residences-fr.html">Chalets<small>Plans</small></a><a href="residences-fr.html#larch">The Larch<small>2 chambres</small></a><a href="residences-fr.html#ridge">The Ridge<small>3 chambres</small></a><a href="residences-fr.html#summit">The Summit<small>4 chambres</small></a><a href="amenities-fr.html">Services<small>Services aux résidents</small></a><a href="amenities-fr.html#library">Bibliothèque<small>Salon</small></a><a href="amenities-fr.html#spa">Spa minéral<small>Piscine et sauna</small></a><a href="amenities-fr.html#terrace">Toit-terrasse<small>Dîner privé</small></a><a href="architecture-fr.html">Architecture<small>Les étages</small></a><a href="location-fr.html">Situation<small>Verbier</small></a><a href="location-fr.html#arrival">Accès<small>Transports</small></a><a href="gallery-fr.html">Galerie<small>Photos</small></a><a href="viewing-fr.html">Réserver une visite<small>Sur place ou en vidéo</small></a></div>
+  <p id="empty-search" role="status" hidden>Aucun résultat. Essayez un autre terme.</p>
+  </dialog><dialog class="panel" id="saved" aria-labelledby="saved-label">
+    <div class="panel-heading"><h2 id="saved-label">Mes chalets</h2><button data-close aria-label="Fermer"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <p id="no-saved">Ajoutez un chalet à vos favoris pour retrouver ses détails sur cet appareil.</p>
+  <div class="options"><a href="residences-fr.html#larch" data-saved="larch" hidden>The Larch<small>2 chambres · 126 m²</small></a><a href="residences-fr.html#ridge" data-saved="ridge" hidden>The Ridge<small>3 chambres · 194 m²</small></a><a href="residences-fr.html#summit" data-saved="summit" hidden>The Summit<small>4 chambres · 284 m²</small></a></div>
+  <a class="button dark" href="residences-fr.html">Voir les chalets <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </dialog><dialog class="panel" id="languages" aria-labelledby="languages-label">
+    <div class="panel-heading"><h2 id="languages-label">Langue</h2><button data-close aria-label="Fermer"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <div class="options">
+    <a lang="en" data-lang="en" href="viewing.html">English</a>
+    <a lang="fr" data-lang="fr" href="viewing-fr.html">Français</a>
+  </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="footer-main"><a class="brand" href="index-fr.html" aria-label="Accueil QUPER">QUPER</a><nav aria-label="Pied de page"><a href="residences-fr.html">Chalets</a><a href="amenities-fr.html">Services</a><a href="architecture-fr.html">Architecture</a><a href="location-fr.html">Situation</a><a href="gallery-fr.html">Galerie</a><a href="viewing-fr.html">Réserver une visite</a></nav>
+    <a class="circle" href="#top" aria-label="Retour en haut"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V3m-7 7 7-7 7 7"/></svg></a></div>
+    <div class="footer-end"><span>© QUPER 2026</span><span>Projet fictif · Détails et images à titre indicatif</span><a href="mailto:residences@quper.example">residences@quper.example</a></div>
+  </footer>
+</body>
+</html>

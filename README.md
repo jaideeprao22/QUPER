@@ -1,36 +1,61 @@
 # QUPER
 
-A static studio site with an interactive black mannequin. The default view is Contact. Work and Studio use hash links, so all three views run on a static file host.
-
-## Layout previews
-
-These design renders show the resting pose. Open the site to try the interactive model.
-
-[Desktop](docs/desktop.png) · [Phone](docs/mobile.png)
+A fictional collection of eighteen private chalets in Verbier, Switzerland. The site includes a nine-stop tour, chalet comparisons, three illustrated floor plans, amenities, an interactive building elevation, a village guide, a gallery and viewing requests. Every page is available in English and French.
 
 <picture>
-  <source media="(max-width: 600px)" srcset="docs/mobile.png">
-  <img src="docs/desktop.png" alt="QUPER contact page with service options beside a glossy black portrait">
+  <source media="(max-width: 640px)" srcset="docs/mobile.jpg">
+  <img alt="QUPER tower under the alpine sky" src="docs/desktop.jpg" width="100%">
 </picture>
 
-## Run
+## Run locally
 
-Open `index.html` or serve the repository root with any static web server. One option is `python3 -m http.server 3000`, then open [localhost](http://localhost:3000). The site has no build step or external runtime dependencies.
+Use Node.js 20 or newer. The server and page generator use only the Node standard library.
 
-## Customize
+```sh
+npm start
+```
 
-- Edit the sample copy, projects and service options in `index.html`.
-- Replace `hello@quper.example` in the header with your own address before launch. Both the direct email link and the inquiry form use it. The form prepares a draft for the visitor's email app and offers a copy option. It does not store messages or send mail from a server.
-- Adjust colors, spacing and responsive rules in `style.css`. The bundled DM Sans typeface is covered by the [SIL Open Font License](fonts/OFL.txt).
+Open [the English homepage](http://127.0.0.1:3000/) or [the French homepage](http://127.0.0.1:3000/index-fr.html). The server accepts `--host` and `--port` or the `HOST` and `PORT` environment variables.
 
-## Portrait
+## Explore
 
-The mesh, joint motion and lighting are generated in `sculpture.js`. Horizontal mouse movement turns the head and shoulders, while vertical movement adds a slight tilt. On compact and touch screens the portrait rotates automatically until you take control. Drag horizontally on the model, use the slider with the arrow keys, or toggle automatic rotation. Reduced motion disables passive movement by default.
+- Scroll, swipe, drag the altitude rail, or use the arrow keys and Page Up / Page Down. Home and End go to the first and last views. Visitors who prefer reduced motion can jump between scenes.
+- Choose **Virtual tour** from the menu to play the route. Use the on-screen control to pause or resume at the current stop. Escape also pauses the tour. The round lavender button opens the floor plan selector.
+- Use the search button to jump to a page or feature. Save chalets with the bookmark icon and open **My chalets** to find them on the same device. The menu provides these controls on smaller screens.
+- The time slider moves through the upper levels. Feature labels link to their related sections. Each floor plan can be enlarged, panned and downloaded as a vector drawing.
 
-WebGL draws the mesh with a vertex shader. A software renderer uses the same surface profiles and lighting when WebGL is unavailable. `portrait.png` supplies the first frame and stays visible without JavaScript.
+## Content and layout
 
-## Verify
+Run `npm run build` after changing the page templates or sample data. The generated HTML and diagrams are checked in for static hosting. Run `npm run dev` to build and start in one command.
 
-Run `node --test tests/portrait.test.cjs` with Node 18 or newer. Run `node tools/render-poster.cjs` on Node 22.2 or newer to regenerate the still after changing the model.
+| Path | What to edit |
+| --- | --- |
+| `tools/content.mjs` | Home details, photography captions, tour stops and feature positions |
+| `tools/tour.mjs` and `scripts/tour.js` | Landing screen, camera path, floor transitions and playback |
+| `tools/navigation.mjs` and `tools/layout.mjs` | Shared header, footer, search and page structure |
+| `tools/plans.mjs` | Schematic drawings for The Larch, The Ridge and The Summit |
+| `tools/fr.mjs` | French copy and localized routes |
+| `tools/schedule.mjs` | Sample viewing times and date range |
+| `styles/` and `scripts/` | Browser styles and interactions |
 
-For a browser check, sweep the cursor across the page, drag the portrait on a phone, and try the rotation controls by keyboard. Choose several services, open a brief, edit the selection and copy a draft. Verify the Work and Studio links and the browser Back button.
+The building, prices, travel details, availability and map are illustrative. The architectural images were generated for QUPER. The tour uses local WebP images with projected door and floor transitions. It does not fetch external video. Playfair Display and Montserrat are served locally with their SIL Open Font License files in `assets/fonts/`.
+
+## Viewing requests
+
+Use fictitious details. The Node server accepts `POST /api/viewings` and validates a preferred date in the next 60 days in the Europe/Zurich time zone. It writes one JSON record per request to `.data/viewings/`, or to `QUPER_DATA_DIR` if set. The directory is excluded from Git and the HTTP server’s list of public paths. The reference shown to the visitor identifies the local record.
+
+The demo sends no email, books no calendar events and makes no claims about availability. A static host without the endpoint offers a downloadable draft. To publish static files, serve only the generated root HTML files and the `assets/`, `styles/` and `scripts/` directories. Keep any request data outside the public directory.
+
+Replace the example contact address and property details, and configure a real booking service and appropriate data handling before accepting real enquiries.
+
+## Checks
+
+```sh
+npm run build
+npm test
+npm ci
+npx playwright install chromium
+npm run test:browser
+```
+
+Set `CHROME_PATH` to an existing Chromium executable to skip the browser download. The tests use temporary directories and local servers. They cover both languages, site links, plans, tour navigation, search, saved chalets, viewing validation and the complete mobile request flow.
