@@ -200,16 +200,17 @@
     }
   }
 
-  // Keep the existing reflections, with a cool silver base and a little of each light's tint.
-  const SPILL = [13, 16, 23];
-  function silver(r, g, b, y, edge) {
+  // Polished gold with warm shadows and near-white highlights from the studio lights.
+  const SPILL = [25, 17, 7];
+  function gold(r, g, b, y, edge) {
     const intensity = .25 * r + .6 * g + .15 * b;
     const base = 72 + 34 * y;
     const tone = base + (271 - base) * intensity / (intensity + 24) - 95 * edge;
+    const highlight = smooth(151, 265, tone);
     return [
-      tone - 5 + .17 * (r - intensity),
-      tone + .17 * (g - intensity),
-      tone + 7 + .17 * (b - intensity),
+      1.53 * tone - 28 + .07 * (r - intensity),
+      1.29 * tone - 44 + .07 * (g - intensity),
+      .56 * tone - 24 + 133 * highlight + .07 * (b - intensity),
       255
     ];
   }
@@ -265,7 +266,7 @@
       light(softbox(.463, .027, .111, .141, -.38), 13, 17, 41);
       light(softbox(.047, .522, .135, .069, -.415), 20, 31, 63);
       light(softbox(.044, .659, .045, .013, -.42), 255, 252, 230);
-      return silver(r, g, b, y, edge);
+      return gold(r, g, b, y, edge);
     }
     const u = x + .513 - y * .461 + .071 * y * y;
     const power = bell((y + .015) / .36);
@@ -274,7 +275,7 @@
     light(bell((u - .047) / .103) * power, 0, 226, 177);
     light(bell((u + .073) / .068) * power, 255, 134, 10);
     light(bell((u + .011) / .052) * power, 243, 199, 116);
-    return silver(r, g, b, y, edge);
+    return gold(r, g, b, y, edge);
   }
 
   function studio(width) {
