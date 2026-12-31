@@ -1,4 +1,4 @@
-import {$,$$,t,url,registry,match,showBookmarks,toggleBookmark} from "./data.js";
+import {$,$$,url,registry,match,showBookmarks,toggleBookmark} from "./data.js?health";
 
 const lookup=$("#lookup"), form=lookup.querySelector("form");
 const query=form.elements.q;
@@ -9,19 +9,19 @@ function search() {
   const hits=choices.filter(row=>match(row,text));
   results.replaceChildren();
   const note=document.createElement("p");
-  note.textContent=!text?t("Recent studies","Études récentes"):!hits.length
-    ?t("No studies match. Try another word.","Aucun résultat. Essayez un autre terme."):t("Matching studies","Résultats");
+  note.textContent=!text?"Recent studies":!hits.length
+    ?"No studies match. Try another word.":"Matching studies";
   results.append(note);
   for (const study of hits.slice(0,5)) {
     const a=document.createElement("a"),label=document.createElement("span"),info=document.createElement("small");
     a.href=url("study",{id:study.id});
-    info.textContent=study.id+" · "+study.lead;
+    info.textContent=study.id+" · "+study.authors;
     label.append(info,study.title);
     a.append(label);
     results.append(a);
   }
   all.href=url("studies",text?{q:text}:null);
-  all.firstChild.textContent=text?t("See results","Voir les résultats"):t("Browse all studies","Voir toutes les études");
+  all.firstChild.textContent=text?"See results":"Browse all studies";
 }
 async function show(dialog) {
   document.dispatchEvent(new Event("menuopen"));
@@ -31,7 +31,7 @@ async function show(dialog) {
   if (dialog===lookup) {
     form.reset();
     query.focus({preventScroll:true});
-    results.textContent=t("Loading studies…","Chargement…");
+    results.textContent="Loading studies…";
     const {studies}=await registry();
     choices=studies;
     search();
@@ -53,17 +53,11 @@ for (const dialog of $$("dialog")) {
     if (event.clientX<rect.left || event.clientX>rect.right || event.clientY<rect.top || event.clientY>rect.bottom) dialog.close();
   });
 }
-for (const link of $$("[data-lang]")) link.addEventListener("click",()=>{
-  const next=new URL(link.href);
-  next.search=location.search;
-  next.hash=location.hash;
-  link.href=next;
-});
 document.addEventListener("click",event=>{
   const button=event.target.closest("[data-save]");
   if (!button) return;
   if (!toggleBookmark(button.dataset.save)) {
-    const hint=t("Enable browser storage to save studies on this device.","Activez le stockage de votre navigateur pour enregistrer les études.");
+    const hint="Enable browser storage to save studies on this device.";
     const note=document.createElement("p");
     note.className="notice";
     note.role="alert";

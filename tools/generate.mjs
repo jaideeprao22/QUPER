@@ -8,11 +8,9 @@ import {register} from "./register.mjs";
 const output=(name,data)=>writeFile(new URL("../"+name,import.meta.url),data);
 await output("assets/mark.svg",mark.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ').replaceAll("currentColor","#8272ce")+"\n");
 let count=0;
-for (const fr of [false,true]) {
-  const ctx=context(fr);
-  for (const item of [tour(ctx),...pages(ctx),register(ctx)]) {
-    await output(ctx.url(item.page),shell(ctx,item));
-    count++;
-  }
+const ctx=context();
+for (const item of [tour(ctx),...pages(ctx),register(ctx)]) {
+  await output(ctx.url(item.page),shell(ctx,item));
+  count++;
 }
-console.log("Built "+count+" pages in English and French.");
+console.log("Built "+count+" English pages.");

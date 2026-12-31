@@ -4,17 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a163c">
-  <meta name="description" content="Find quantum computing studies by title, researcher, institution, research area or status. Save records and export your results.">
+  <meta name="description" content="Find quantum computing studies by title, author, journal, research area or stage. Save records and export your results.">
   <title>Study register — QUPER</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-  <link rel="alternate" hreflang="en" href="studies.html">
-  <link rel="alternate" hreflang="fr" href="studies-fr.html">
   <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/inside.css">
-  <script type="module" src="scripts/common.js"></script>
-  <script type="module" src="scripts/studies.js"></script>
+  <link rel="stylesheet" href="styles/inside.css?health">
+  <script type="module" src="scripts/common.js?health"></script>
+  <script type="module" src="scripts/studies.js?health"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -22,9 +20,8 @@
     <a class="brand" href="index.html" aria-label="QUPER home"><svg class="orbit" aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.35"><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(-44 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(44 21 21)"/><circle cx="21" cy="21" r="2.1" fill="currentColor" stroke="none"/></svg>QUPER</a>
     <nav class="desktop-nav" aria-label="Main"><a href="index.html">Tower tour</a><a href="studies.html" aria-current="page">Studies</a><a href="areas.html">Research areas</a><a href="guide.html">Guidelines</a><a href="about.html">About</a></nav>
     <div class="utility"><button type="button" data-open="lookup" aria-label="Search studies" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
-    <a href="studies.html?saved=1" aria-label="Saved studies" class="saved-link"><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h13v18L12 16l-6.5 5z"/></svg></a>
-    <button type="button" data-open="languages" aria-label="EN · Language" class="language" aria-haspopup="dialog">EN<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
-    <a href="register.html" class="button register-cta">Register a study<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a href="studies.html?saved=1" aria-label="Saved studies" class="saved-link"><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h13v18L12 16l-6.5 5z"/></svg></a></div>
+    <a href="register.html" class="button register-cta">Suggest a study<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <button type="button" class="menu-toggle" aria-label="Menu" data-open="menu" aria-controls="menu" aria-haspopup="dialog"><i></i><i></i><i></i></button>
   </header>
   <main id="main">
@@ -35,17 +32,15 @@
         <nav class="views" aria-label="Collections">
           <a href="studies.html" data-view="all">All studies</a>
           <a href="studies.html?saved=1" data-view="saved">Saved <span id="saved-number"></span></a>
-          <a href="studies.html?mine=1" data-view="mine">My studies</a>
         </nav>
-        <p class="notice" id="mode" hidden></p>
         <form class="filters" id="filters" role="search">
           <label class="field find"><span>Search</span>
-             <span class="input-wrap"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg><input type="search" name="q" autocomplete="off" placeholder="Title, researcher, institution or ID"></span>
+             <span class="input-wrap"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg><input type="search" name="q" autocomplete="off" placeholder="Title, author, journal or ID"></span>
           </label>
-          <label class="field"><span>Research area</span><span class="select"><select name="area"><option value="">All areas</option><option value="systems">Quantum systems</option><option value="processors">Quantum processors</option><option value="cooling">Cryogenics</option><option value="photonics">Quantum photonics</option><option value="control">Control & software</option></select><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>
-          <label class="field"><span>Status</span><span class="select"><select name="status"><option value="">All statuses</option><option value="planned">Planned</option><option value="active">In progress</option><option value="completed">Completed</option></select><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>
+          <label class="field"><span>Research area</span><span class="select"><select name="area"><option value="">All areas</option><option value="records">Medical records</option><option value="images">Medical images</option><option value="signals">Body signals</option></select><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>
+          <label class="field"><span>Stage</span><span class="select"><select name="stage"><option value="">All stages</option><option value="1">Stage 1, early research</option><option value="2">Stage 2, separate people</option><option value="3">Stage 3, tried in care</option><option value="4">Stage 4, shown to help</option><option value="5">Stage 5, in use</option></select><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>
           <label class="field"><span>Sort by</span><span class="select"><select name="sort">
-            <option value="latest">Newest first</option><option value="earliest">Oldest first</option>
+            <option value="latest">Newest</option><option value="earliest">Oldest</option>
             <option value="title">Title A–Z</option>
           </select><svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>
         </form>
@@ -70,31 +65,24 @@
      <div class="menu-top"><a class="brand" href="index.html" aria-label="QUPER home"><svg class="orbit" aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.35"><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(-44 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(44 21 21)"/><circle cx="21" cy="21" r="2.1" fill="currentColor" stroke="none"/></svg>QUPER</a><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
      <nav class="menu-nav" aria-label="Menu"><a href="index.html">Tower tour</a><a href="studies.html" aria-current="page">Studies</a><a href="areas.html">Research areas</a><a href="guide.html">Guidelines</a><a href="about.html">About</a>
        <a href="studies.html?saved=1">Saved studies <svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h13v18L12 16l-6.5 5z"/></svg></a>
-       <a class="emphasis" href="register.html">Register a study<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+       <a class="emphasis" href="register.html">Suggest a study<svg class="icon i-diagonal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
      </nav>
      <div class="menu-tools"><button type="button" data-open="lookup" aria-label="Search studies" aria-haspopup="dialog"><svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg></button>
-    <a href="studies.html?saved=1" aria-label="Saved studies" class="saved-link"><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h13v18L12 16l-6.5 5z"/></svg></a>
-    <button type="button" data-open="languages" aria-label="EN · Language" class="language" aria-haspopup="dialog">EN<svg class="icon i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+    <a href="studies.html?saved=1" aria-label="Saved studies" class="saved-link"><svg class="icon i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3h13v18L12 16l-6.5 5z"/></svg></a></div>
   </dialog><dialog class="panel" id="lookup" aria-labelledby="lookup-title">
     <div class="panel-head"><h2 id="lookup-title">Search studies</h2><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
     <form class="search-line" action="studies.html">
-    <svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg><input type="search" name="q" placeholder="Title, author, institution or ID" aria-label="Search studies" autocomplete="off" autofocus>
+    <svg class="icon i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.1 15.1 6.1 6.1"/></svg><input type="search" name="q" placeholder="Title, author, journal or ID" aria-label="Search studies" autocomplete="off" autofocus>
     <button aria-label="Search"><svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
     </form>
     <div class="quick-results" aria-live="polite"></div>
     <a class="line-link" id="all-matches" href="studies.html">Browse all studies <svg class="icon i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-  </dialog><dialog class="panel" id="languages" aria-labelledby="languages-title">
-    <div class="panel-head"><h2 id="languages-title">Language</h2><button type="button" class="close" data-close aria-label="Close"><svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
-    <div class="options">
-    <a lang="en" data-lang="en" href="studies.html" aria-current="true">English</a>
-    <a lang="fr" data-lang="fr" href="studies-fr.html">Français</a>
-  </div>
   </dialog>
   <footer class="footer">
-    <div class="footer-start"><a class="brand" href="index.html" aria-label="QUPER home"><svg class="orbit" aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.35"><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(-44 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(44 21 21)"/><circle cx="21" cy="21" r="2.1" fill="currentColor" stroke="none"/></svg>QUPER</a><nav aria-label="Footer"><a href="index.html">Tower tour</a><a href="studies.html" aria-current="page">Studies</a><a href="areas.html">Research areas</a><a href="guide.html">Guidelines</a><a href="about.html">About</a><a href="register.html">Register a study</a></nav>
+    <div class="footer-start"><a class="brand" href="index.html" aria-label="QUPER home"><svg class="orbit" aria-hidden="true" viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="1.35"><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(-44 21 21)"/><ellipse cx="21" cy="21" rx="19" ry="9" transform="rotate(44 21 21)"/><circle cx="21" cy="21" r="2.1" fill="currentColor" stroke="none"/></svg>QUPER</a><nav aria-label="Footer"><a href="index.html">Tower tour</a><a href="studies.html" aria-current="page">Studies</a><a href="areas.html">Research areas</a><a href="guide.html">Guidelines</a><a href="about.html">About</a><a href="register.html">Suggest a study</a></nav>
       <a href="#top" class="circle" aria-label="Back to top"><svg class="icon i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V3m-7 7 7-7 7 7"/></svg></a>
     </div>
-    <div class="footer-end"><span>© QUPER 2026</span><span>Demo register · Sample studies and an illustrated research tower</span><a href="about.html#privacy">Data & privacy</a></div>
+    <div class="footer-end"><span>© QUPER 2026</span><span>For information only. Go on with the tests and treatment your own doctor advises.</span><a href="about.html#privacy">Data & privacy</a></div>
   </footer>
 </body>
 </html>

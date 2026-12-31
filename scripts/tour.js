@@ -243,11 +243,6 @@ function locate() {
   }
 }
 
-for (const link of $$("[data-lang]")) link.addEventListener("click",()=>{
-  const next=new URL(link.href);
-  next.hash=current?stops[current].el.id:"";
-  link.href=next;
-});
 for (const b of $$("[data-go]")) b.addEventListener("click",()=>{
   b.closest("dialog")?.close();
   go(+b.dataset.go);

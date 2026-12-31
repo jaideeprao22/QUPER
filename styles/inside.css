@@ -318,3 +318,10 @@ form[aria-busy=true] { opacity:.7 }
   .step-actions .button { flex:1 0 100% }
   .step-actions:has(#save-draft[hidden]) .button { flex:0 1 auto }
 }
+
+#keywords h3,.metadata h3 { margin:1.45em 0 .5em; font-size:clamp(23px,1.85vw,39px) }
+#keywords p { margin-top:0 }
+.faq li { padding:1em 0; border-bottom:1px solid var(--line) }
+.about-intro p a { text-decoration:underline; overflow-wrap:anywhere }
+.about-intro .button,.workspace .actions { margin-top:2em }
+.entry-meta .status { white-space:normal }
