@@ -76,6 +76,7 @@ export function shell(ctx, {page,title,description,main,script}) {
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/${tour?"tour":"inside"}.css?health">
   <script type="module" src="scripts/common.js?health"></script>
+  <script defer src="scripts/visits.js"></script>
   ${script?'<'+'script type="module" src="scripts/'+script+'.js?health"></'+'script>':""}
 </head>
 <body id="top">

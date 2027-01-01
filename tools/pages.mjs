@@ -110,6 +110,7 @@ function editorial(ctx,about) {
         ${about?`<section id="privacy" class="faq"><h2>Data &amp; privacy</h2><div>
           <p>Search and filtering happen in your browser. Saved study IDs stay in this browser’s local storage until you remove them or clear site data. Search terms and filters can appear in page URLs, browser history and links you share.</p>
           <p>GitHub Pages hosts this site and may log web requests, including IP addresses. The suggestion button opens your email app. Only send the paper’s link. Do not send patient records or personal medical information.</p>
+          <p>This website counts visits with Cloudflare Web Analytics. It records the page opened, the website you came from, your country, your browser and type of device, and how fast the page loaded. It uses no cookies and stores nothing on your device. Cloudflare receives your internet address when a page opens and then discards it. I see totals only.</p>
         </div></section>`:""}
       </div></main>`};
 }

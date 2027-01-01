@@ -8,7 +8,7 @@ GitHub Pages serves the English HTML files on main. Edit the catalog in scripts/
 
 Run `npm test` to validate the catalog and generated pages. Install Playwright with `npm ci` and Chromium with `npx playwright install chromium` to run `npm run test:browser`. Set CHROME_PATH to use an installed Chromium browser and SITE_URL to check the published site.
 
-Study suggestions and corrections go to info@clinoble.com. The site stores bookmarks locally. It has no submission backend.
+Study suggestions and corrections go to info@clinoble.com. The site stores bookmarks locally and counts page opens with Cloudflare Web Analytics (scripts/visits.js). It has no submission backend.
 
 [Permanent copy](https://doi.org/10.5281/zenodo.25781900) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
